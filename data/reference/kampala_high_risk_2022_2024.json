@@ -1,0 +1,70 @@
+{
+ "title": "Kampala: high-risk fatal crash spots, 2022-2024",
+ "area": "kampala",
+ "measure": "deaths, 2022-2024",
+ "source": "Kampala Capital City Authority, Kampala Road Safety Report 2024, Table 3",
+ "link": "https://www.kcca.go.ug/media/docs/Kampala%20Annual%20Road%20Safety%20Report%202024.pdf",
+ "note": "Published by KCCA. Traffic Sentinel did not calculate these figures.",
+ "places": [
+  {
+   "name": "Bwaise roundabout (Northern Bypass)",
+   "deaths": 33
+  },
+  {
+   "name": "Approaching Kyebando Police station from Nsooba (Northern Bypass)",
+   "deaths": 25
+  },
+  {
+   "name": "Busega roundabout joining the Northern Bypass",
+   "deaths": 20
+  },
+  {
+   "name": "Mbogo-Najjera road junction (Northern Bypass)",
+   "deaths": 16
+  },
+  {
+   "name": "Nsooba-Kyebando road flyover (Northern Bypass)",
+   "deaths": 16
+  },
+  {
+   "name": "Sentema roundabout (Northern Bypass)",
+   "deaths": 15
+  },
+  {
+   "name": "Flyover from the Nalya roundabout, approaching the Kisasi roundabout",
+   "deaths": 8
+  },
+  {
+   "name": "Nakulabye intersection (Balintuma and Hoima Road)",
+   "deaths": 7
+  },
+  {
+   "name": "Approaching the Kisaasi-Kyanja road junction (Northern Bypass)",
+   "deaths": 6
+  },
+  {
+   "name": "Kawaala Road-Northern Bypass junction",
+   "deaths": 6
+  },
+  {
+   "name": "Jinja Road-Access Road intersection",
+   "deaths": 5
+  },
+  {
+   "name": "Spear Motors traffic lights on Jinja Road",
+   "deaths": 5
+  },
+  {
+   "name": "Kibuye roundabout",
+   "deaths": 5
+  },
+  {
+   "name": "Entebbe Road-Salaama Road junction",
+   "deaths": 4
+  },
+  {
+   "name": "Hoima Road-Balintuma Road intersection",
+   "deaths": 4
+  }
+ ]
+}

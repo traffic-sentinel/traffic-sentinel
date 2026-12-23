@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traffic Sentinel council console</title><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="style.css"></head><body>
+<header class="sign band" style="padding-block:18px"><div class="in top" style="margin:auto"><a class="brand" href="./">Traffic Sentinel</a><nav id="tabs" hidden></nav><nav><span id="who"></span><button id="out" hidden>Sign out</button></nav></div></header>
+<main class="band"><div class="in">
+<section id="login"><h1>Council console</h1><p>Sign in with the key your council's administrator gave you. It stays in this browser tab only.</p>
+<form id="signin"><label>Council <input id="slug" required placeholder="kampala" autocomplete="organization"></label><label>API key <input id="key" type="password" required autocomplete="off"></label><button class="go">Sign in</button></form></section>
+<p id="msg" role="alert"></p><section id="view" hidden></section></div></main>
+<script src="vendor/leaflet/leaflet.js"></script><script type="module" src="console.js"></script></body></html>

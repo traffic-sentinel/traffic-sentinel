@@ -1,0 +1,65 @@
+# Method
+
+Everything here is in `analysis/`, with tests.
+
+## Which sites first? (screening)
+
+Raw crash counts mislead. A site with one bad year tops the list, gets treated,
+and "improves" by itself. This is regression to the mean.
+
+We use the **method of moments** from the Highway Safety Manual (1st edition,
+section 4.4.2.6). Sites are grouped with similar ones (signals with signals),
+and each site is pulled towards its group's average. The noisier the group, the
+stronger the pull:
+
+    expected = observed + (mean / variance) × (mean − observed)
+
+| Result | Meaning |
+|---|---|
+| `PRIORITY` | Above similar sites, with at least 90% probability |
+| `WATCH` | Above similar sites, but chance could explain it |
+| `TYPICAL` | At or below the group average |
+| `NOT_ENOUGH_DATA` | Fewer than 5 sites or 10 crashes in the group, or under a year of data |
+
+The probability comes from the matching gamma-Poisson model. We apply the formula
+to crash totals and divide by years afterwards, because the noise assumption
+(variance equals mean) holds for counts and not for yearly averages.
+
+**Checked against the manual.** The tests reproduce all 20 published answers in
+its worked example (Exhibit 4-53). The variances *printed* in the draft we read
+(Exhibit 4-52) do not follow from its own data; recomputing them from the raw
+counts does give the published answers.
+
+**Limits.** Traffic volume is not accounted for, so a busy junction may rank
+high because it is busy. Some regression to the mean can remain. The ranking says
+where to look, not why crashes happen.
+
+## Crash clusters
+
+Crashes more than 50 m from any listed site are searched for groups: at least 3
+within 75 m. Clusters cannot chain along a road, so each is a place a team can
+visit.
+
+## Did it work? (evaluation)
+
+1. Take equal periods before and after the works, one to three years each. The
+   works themselves are left out.
+2. Start from the *expected* crashes before, not the raw count.
+3. Scale by what happened at similar untreated sites, to remove area trends.
+4. Compare with the crashes that happened, with a 95% range (Hauer, 1997).
+
+It says `REDUCED` only if the whole range is below no change. With small numbers
+the usual answer is `NO_CLEAR_CHANGE`, and that is honest.
+
+## Value for money
+
+The benefit-cost ratio uses only costs the council enters. There is no default
+cost of a crash: the manual itself advises that these values be endorsed by the
+jurisdiction using them.
+
+## Severity
+
+`fatal`, `serious`, `slight`, `damage_only`, for the worst injury in the crash.
+KCCA's 2024 report notes that Ugandan police definitions do not fully match WHO's.
+Agree the definitions with each council before importing, and do not compare
+countries on serious injuries.
