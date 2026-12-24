@@ -16,11 +16,12 @@ import httpx
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from ..config import countries
+from ..config import countries, get_settings
 from ..database import utcnow
 from ..models import Authority, Indicator, NewsItem, RoadFeature, Weather
 
 Result = tuple[int, datetime | None]
+HOUR, DAY = timedelta(hours=1), timedelta(days=1)
 
 
 class SourceError(RuntimeError):
@@ -82,6 +83,36 @@ def sync_weather(db: Session, client: httpx.Client, _scope: str) -> Result:
             is_day=None if is_day is None else bool(is_day),
             peak_rain_6h_mm=max(rain, default=None), min_visibility_6h_m=min(sight, default=None)))
         newest = max(newest or observed, observed)
+    return len(places), newest
+
+
+def sync_weather_met(db: Session, client: httpx.Client, _scope: str) -> Result:
+    """MET Norway: one request per city. It gives no visibility or gusts outside the Nordic area."""
+    newest = None
+    places = list(db.scalars(select(Authority).order_by(Authority.slug)))
+    for place in places:
+        url = "https://api.met.no/weatherapi/locationforecast/2.0/compact"
+        spot = {"lat": round(place.lat, 3), "lon": round(place.lon, 3)}
+        try:
+            data = _get(client, url, params=spot)
+        except httpx.TransportError:  # 26 requests in a row: allow each one dropped connection
+            data = _get(client, url, params=spot)
+        this_hour = utcnow().replace(minute=0, second=0, microsecond=0)
+        hours = []
+        for step in data["properties"]["timeseries"]:
+            at = datetime.fromisoformat(step["time"].replace("Z", "+00:00"))
+            ahead = step["data"].get("next_1_hours")
+            if ahead and this_hour <= at < this_hour + 6 * HOUR:
+                hours.append((at, ahead["details"].get("precipitation_amount"),
+                              ahead.get("summary", {}).get("symbol_code", "")))
+        if not hours:
+            raise SourceError(f"no current hours for {place.slug}")
+        at, rain, symbol = hours[0]
+        db.merge(Weather(
+            authority_id=place.id, observed_at=at, rain_mm=rain, visibility_m=None, gust_kmh=None,
+            is_day=True if symbol.endswith("_day") else False if symbol.endswith("_night") else None,
+            peak_rain_6h_mm=max(_known([h[1] for h in hours]), default=None), min_visibility_6h_m=None))
+        newest = max(newest or at, at)
     return len(places), newest
 
 
@@ -230,13 +261,20 @@ def sync_news(db: Session, client: httpx.Client, _scope: str) -> Result:
     return rows, newest
 
 
-HOUR, DAY = timedelta(hours=1), timedelta(days=1)
+WEATHER = {
+    "open-meteo": Source(
+        "weather", "Open-Meteo road weather", "all", timedelta(minutes=15), 3 * HOUR,
+        "CC BY 4.0", "https://open-meteo.com/", sync_weather,
+        note="The free service is for non-commercial use. A paid plan is needed "
+             "before the first paying council."),
+    "met-norway": Source(
+        "weather", "MET Norway road weather", "all", HOUR, 3 * HOUR,
+        "CC BY 4.0, data from MET Norway", "https://api.met.no/", sync_weather_met,
+        note="Forecast for the current hour. No visibility for this region."),
+}
 
 SOURCES: dict[str, Source] = {s.name: s for s in (
-    Source("weather", "Open-Meteo road weather", "all", timedelta(minutes=15), 3 * HOUR,
-           "CC BY 4.0", "https://open-meteo.com/", sync_weather,
-           note="The free service is for non-commercial use. A paid plan is needed "
-                "before the first paying council."),
+    WEATHER[get_settings().weather_source],
     Source("roads", "OpenStreetMap road features", "authority", DAY, 7 * DAY,
            "ODbL 1.0, © OpenStreetMap contributors", "https://www.openstreetmap.org/copyright",
            sync_roads, pause=10,

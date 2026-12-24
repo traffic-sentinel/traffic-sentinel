@@ -46,7 +46,10 @@ visit.
    works themselves are left out.
 2. Start from the *expected* crashes before, not the raw count.
 3. Scale by what happened at similar untreated sites, to remove area trends.
-4. Compare with the crashes that happened, with a 95% range (Hauer, 1997).
+4. Compare with the crashes that happened (Hauer, 1997), with a 95% range. The
+   range is exact, from the negative binomial distribution. The usual textbook
+   formula is too confident when there are few crashes: it can call a fall from
+   two crashes to one a success.
 
 It says `REDUCED` only if the whole range is below no change. With small numbers
 the usual answer is `NO_CLEAR_CHANGE`, and that is honest.

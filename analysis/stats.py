@@ -44,6 +44,24 @@ def gamma_sf(x: float, shape: float, rate: float) -> float:
     return min(1.0, max(0.0, scale * h))
 
 
+def nb_cdf(n: float, mean: float, shape: float) -> float:
+    """P(X <= n) for a Poisson count with a gamma-distributed mean (negative binomial).
+
+    A large shape means the mean is well known; the result then nears plain Poisson.
+    """
+    if mean < 0 or shape <= 0:
+        raise ValueError("mean must not be negative and shape must be positive")
+    if n < 0:
+        return 0.0
+    if mean == 0:
+        return 1.0
+    none = -shape * math.log1p(mean / shape)
+    step = math.log(mean) - math.log(shape + mean)
+    return min(1.0, math.fsum(
+        math.exp(math.lgamma(j + shape) - math.lgamma(shape) - math.lgamma(j + 1) + none + j * step)
+        for j in range(int(n) + 1)))
+
+
 def haversine_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     """Great-circle distance in metres."""
     p1, p2 = math.radians(lat1), math.radians(lat2)

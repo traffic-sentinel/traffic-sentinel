@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -21,6 +22,8 @@ class Settings(BaseSettings):
     # Number of trusted reverse proxies in front of the app. 0 ignores X-Forwarded-For.
     trusted_proxies: int = 0
     background_sync: bool = True
+    # "met-norway" allows commercial use; the free "open-meteo" service does not.
+    weather_source: Literal["open-meteo", "met-norway"] = "open-meteo"
     http_user_agent: str = "traffic-sentinel/2.0 (+https://github.com/traffic-sentinel)"
     # A long random string. USSD reporting is off while this is empty.
     ussd_token: str = ""

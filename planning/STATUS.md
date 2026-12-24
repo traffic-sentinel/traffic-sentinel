@@ -1,6 +1,6 @@
 # Status
 
-Last updated 23 December 2026. ✅ done · ⏳ next · ✋ needs a person
+Last updated 24 December 2026. ✅ done · ⏳ next · ✋ needs a person
 
 ## Done
 
@@ -11,7 +11,9 @@ Last updated 23 December 2026. ✅ done · ⏳ next · ✋ needs a person
 - ✅ Hazard reports by web and USSD (USSD tested locally only)
 - ✅ Live sync: 5 sources, 26 cities, 6 countries, with visible freshness
 - ✅ Public portal in 3 languages; council console
-- ✅ Camera counter (logic tested; accuracy on real video unknown)
+- ✅ Camera counter (tested on a generated video file; accuracy on real traffic unknown)
+- ✅ Crash form for officers that works offline
+- ✅ Weather source that allows commercial use, as a setting
 - ✅ Government pack, privacy and security documents
 
 ## Needs a person
@@ -22,7 +24,8 @@ Last updated 23 December 2026. ✅ done · ⏳ next · ✋ needs a person
    is gone from the current files but remains in the public history. Removing it
    means rewriting history, which affects every clone. The team decides.
 3. ✋ **Survey licence.** Open the HDX page and record the licence.
-4. ✋ **Turn on the live portal.** Two settings, in `docs/OPERATIONS.md`.
+4. ✋ **Merge to `main`.** GitHub Pages and `PAGES_ENABLED` are already on, so the
+   live portal starts publishing every hour after that.
 5. ✋ **Hosting** for the full service, with the country decided first.
 6. ✋ Review of the French and Swahili text by native speakers.
 7. ✋ Company and ownership agreement: `docs/government/PROCUREMENT.md`.
@@ -39,9 +42,7 @@ Last updated 23 December 2026. ✅ done · ⏳ next · ✋ needs a person
 1. ⏳ Traffic volume in the ranking, once counts exist for most sites
 2. ⏳ Measure the camera counter against human counts
 3. ⏳ Personal logins (single sign-on) in place of shared keys
-4. ⏳ Weather source that allows commercial use
-5. ⏳ Offline crash-entry form for officers
-6. ⏳ Amharic, Kinyarwanda, Luganda and Runyankole, with native speakers
+4. ⏳ Amharic, Kinyarwanda, Luganda and Runyankole, with native speakers
 
 ## Tried and rejected
 

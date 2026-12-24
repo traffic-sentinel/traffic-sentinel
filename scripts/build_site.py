@@ -19,8 +19,9 @@ def build(target: Path) -> dict:
 
     if target.exists() and any(target.iterdir()):
         raise SystemExit(f"{target} is not empty")
-    # The console needs the API, so it is left out of the static copy.
-    shutil.copytree(ROOT / "frontend", target, dirs_exist_ok=True, ignore=shutil.ignore_patterns("console.*"))
+    # The staff pages need the API, so they are left out of the static copy.
+    shutil.copytree(ROOT / "frontend", target, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("console.*", "record.*", "sw.js"))
     page = target / "index.html"
     page.write_text(page.read_text(encoding="utf-8").replace('<a href="console.html" data-t="console"></a>', ""),
                     encoding="utf-8")

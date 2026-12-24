@@ -44,3 +44,37 @@ def test_only_the_drawn_segment_counts():
     short = (0.0, 0.5, 0.3, 0.5)
     assert crosses(short, 0.2, 0.4, 0.2, 0.6)
     assert not crosses(short, 0.8, 0.4, 0.8, 0.6)
+
+
+def test_counts_from_a_real_video_file(tmp_path):
+    """Two vehicles cross in the first minute of footage, one in the second."""
+    from datetime import datetime
+
+    import pytest
+
+    cv2 = pytest.importorskip("cv2")
+    import numpy as np
+
+    from vision.counter import count_video
+
+    path, fps = str(tmp_path / "clip.avi"), 5
+    video = cv2.VideoWriter(path, cv2.VideoWriter_fourcc(*"MJPG"), fps, (320, 240))
+    assert video.isOpened()
+    starts = [(80, 5), (220, 30), (150, 80)]  # column, second it enters
+    for n in range(120 * fps):
+        frame = np.zeros((240, 320, 3), np.uint8)
+        for x, second in starts:
+            y = int((n / fps - second) * 24)
+            if 0 <= y < 240:
+                cv2.rectangle(frame, (x - 12, y - 8), (x + 12, y + 8), (255, 255, 255), -1)
+        video.write(frame)
+    video.release()
+
+    def bright_blobs(frame):
+        mask = (frame[:, :, 0] > 128).astype(np.uint8)
+        _, _, _, centres = cv2.connectedComponentsWithStats(mask)
+        return [Detection("car", cx / 320, cy / 240) for cx, cy in centres[1:]]
+
+    rows = list(count_video(path, bright_blobs, LINE, datetime(2026, 12, 1, 8), 1))
+    assert [r["counts"] for r in rows] == [{"car": 2}, {"car": 1}]
+    assert [r["started_at"] for r in rows] == ["2026-12-01T08:00:00", "2026-12-01T08:01:00"]

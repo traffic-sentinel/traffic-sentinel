@@ -10,7 +10,7 @@ from backend.app.database import utcnow
 from backend.app.models import Indicator, NewsItem, RoadFeature, SyncRun, Weather
 from backend.app.services.public_data import advisories
 from backend.app.sync import runner
-from backend.app.sync.sources import SOURCES
+from backend.app.sync.sources import SOURCES, SourceError
 
 
 def fake(handler):
@@ -124,3 +124,37 @@ def test_snapshot_is_complete(client, sessions):
     assert [c["code"] for c in data["countries"]] == ["UG", "KE", "TZ", "RW", "ET", "CD"]
     assert len(data["survey_hotspots"]["places"]) == 234
     assert data["countries"][0]["areas"][0]["weather"]["advisories"]
+
+
+def test_met_norway_weather(sessions):
+    from backend.app.sync.sources import sync_weather_met
+
+    base = datetime.now(UTC).replace(minute=0, second=0, microsecond=0)
+
+    def reply(request):
+        assert request.url.host == "api.met.no"
+        rain = [99, 0.2, 0, 8.5, 0, 0, 0, 50]  # one hour ago, then now .. +6 h
+        steps = [{"time": (base + timedelta(hours=i - 1)).strftime("%Y-%m-%dT%H:%M:%SZ"), "data": {
+            "next_1_hours": {"summary": {"symbol_code": "rain_night"}, "details": {"precipitation_amount": mm}}}}
+            for i, mm in enumerate(rain)]
+        return httpx.Response(200, json={"properties": {"timeseries": steps}})
+
+    with sessions() as db:
+        assert sync_weather_met(db, fake(reply), "all") == (26, base)
+        db.commit()
+        row = db.scalars(select(Weather)).first()
+        assert (row.rain_mm, row.peak_rain_6h_mm, row.is_day, row.visibility_m) == (0.2, 8.5, False, None)
+        with pytest.raises(SourceError):
+            sync_weather_met(db, fake(lambda r: httpx.Response(200, json={"properties": {"timeseries": []}})), "all")
+
+
+def test_static_site_has_live_data_and_no_staff_pages(sessions, tmp_path, monkeypatch):
+    from scripts import build_site
+
+    monkeypatch.setattr(build_site, "session_factory", lambda: sessions)
+    site = tmp_path / "site"
+    assert build_site.build(site)["countries"]
+    names = {p.name for p in site.iterdir()}
+    assert {"index.html", "app.js", "live.json", "vendor"} <= names
+    assert not names & {"console.html", "console.js", "record.html", "record.js", "sw.js"}
+    assert "console.html" not in (site / "index.html").read_text(encoding="utf-8")

@@ -11,6 +11,7 @@ Copy `.env.example` to `.env`. Every setting starts with `TS_`.
 | `TS_CORS_ORIGINS` | Your own addresses, comma-separated |
 | `TS_TRUSTED_PROXIES` | Number of proxies in front, often `1`. If wrong, rate limits misfire |
 | `TS_USSD_TOKEN` | Long random string, or empty to keep USSD off |
+| `TS_WEATHER_SOURCE` | `open-meteo` (free for non-commercial use, has visibility) or `met-norway` (commercial use allowed, no visibility here) |
 
 Run **one** server process: rate limits and the sync thread live in memory.
 
@@ -39,11 +40,21 @@ UTF-8 CSV with the header:
 Times without a zone are local. Add sites first. Importing a file again updates
 rows with the same `external_ref`. One bad row stops the whole file.
 
+## Record crashes in the field
+
+`record.html` works without a connection once it has been opened online on that
+device. Crashes wait on the device until an officer with an `editor` key sends
+them. The key is not stored. A crash sent twice is saved once.
+
 ## Live portal without a server
 
 `.github/workflows/live-site.yml` syncs and publishes to GitHub Pages every hour.
-To turn it on: Settings → Pages → Source: **GitHub Actions**, then Settings →
+Both settings are already on for this repository. In a fork: Settings → Pages → Source: **GitHub Actions**, then Settings →
 Secrets and variables → Actions → Variables → `PAGES_ENABLED` = `true`.
+
+GitHub pauses scheduled workflows in a public repository after 60 days without
+activity. The portal then marks its data as out of date. To restart it, open
+Actions → Live site → Enable workflow.
 
 ## Full service
 

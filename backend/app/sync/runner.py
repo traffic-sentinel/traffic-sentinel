@@ -84,7 +84,8 @@ def run_due(sessions: sessionmaker, *, only: list[str] | None = None, force: boo
             ) -> dict[str, list[int]]:
     """Run everything that is due. Returns {source: [succeeded, failed]}."""
     own = client is None
-    client = client or httpx.Client(timeout=30, follow_redirects=True,
+    client = client or httpx.Client(timeout=httpx.Timeout(30, connect=10), follow_redirects=True,
+                                    transport=httpx.HTTPTransport(retries=2),  # slow links: try to connect 3 times
                                     headers={"User-Agent": get_settings().http_user_agent})
     tally: dict[str, list[int]] = {}
     try:
@@ -140,6 +141,7 @@ def freshness(db: Session) -> list[dict]:
             "source": source.name, "title": source.title, "status": status,
             "last_synced": oldest, "newest_observation": max((g.newest for g in good if g.newest), default=None),
             "refresh_minutes": int(source.every.total_seconds() // 60),
+            "stale_minutes": int(source.stale_after.total_seconds() // 60),
             "covered": f"{len(good)}/{len(names)}", "failing": failing,
             "licence": source.licence, "link": source.link, "note": source.note,
         })

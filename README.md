@@ -25,6 +25,7 @@ police record. Councils have limited road budgets and need to know three things:
 | For | Traffic Sentinel gives |
 |---|---|
 | **A council engineer** | Sites ranked against similar sites and corrected for chance; crash clusters nobody has listed yet; a printable report; GIS export for QGIS and ArcGIS |
+| **An officer in the field** | A crash form that works without a connection and sends when one returns |
 | **A council executive** | A before-and-after verdict on each road project, compared with untreated sites, and a benefit-cost ratio from the council's own costs |
 | **The public** | Live road weather, published hotspots, and hazard reporting by web or USSD with a tracking number and no personal details |
 | **An auditor** | A tamper-evident record of every change |

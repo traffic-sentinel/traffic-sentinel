@@ -8,7 +8,7 @@ import pytest
 from analysis.evaluation import benefit_cost_ratio, evaluate, present_value
 from analysis.hotspots import Point, find_clusters
 from analysis.screening import SiteCount, adjust, epdo_score, screen
-from analysis.stats import gamma_sf, haversine_m
+from analysis.stats import gamma_sf, haversine_m, nb_cdf
 
 # HSM Exhibits 4-50, 4-51 and 4-53: site -> (observed crashes/year, published adjusted value).
 # The variances printed in Exhibit 4-52 (10.5 and 18.8) do not follow from these
@@ -93,6 +93,29 @@ def test_evaluation_removes_the_area_trend():
 
 def test_zero_crashes_after_a_quiet_start_is_not_proof():
     assert evaluate(1.5, 1.2, 0, 100, 100).verdict == "NO_CLEAR_CHANGE"
+
+
+def test_two_crashes_down_to_one_is_not_proof():
+    assert evaluate(4.3, 2.5, 1, 100, 100).verdict == "NO_CLEAR_CHANGE"
+
+
+@pytest.mark.parametrize("expected", [1, 2, 4, 8, 20, 60])
+def test_false_alarms_are_rare_even_with_few_crashes(expected):
+    """If the works did nothing, each wrong verdict must have at most a 2.5% chance."""
+    variance, shape = 0.1 * expected**2, 1 / (0.1 + 2 / 200)
+    wrong = {"REDUCED": 0.0, "INCREASED": 0.0, "NO_CLEAR_CHANGE": 0.0}
+    for n in range(expected * 8 + 20):
+        chance = nb_cdf(n, expected, shape) - nb_cdf(n - 1, expected, shape)
+        wrong[evaluate(expected, variance, n, 200, 200).verdict] += chance
+    assert wrong["REDUCED"] <= 0.025 and wrong["INCREASED"] <= 0.025
+
+
+def test_nb_cdf_known_values():
+    assert nb_cdf(0, 1, 1) == pytest.approx(0.5)
+    assert nb_cdf(1, 1, 1) == pytest.approx(0.75)
+    assert nb_cdf(1, 4, 1e9) == pytest.approx(5 * math.exp(-4), rel=1e-6)  # plain Poisson
+    assert nb_cdf(900, 1000, 1e9) == pytest.approx(0.00073, abs=2e-4)  # large counts do not underflow
+    assert nb_cdf(-1, 3, 2) == 0 and nb_cdf(3, 0, 2) == 1
 
 
 def test_economics():

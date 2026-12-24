@@ -5,13 +5,16 @@ treated just after a bad spell. Two corrections are applied:
   * the before period uses the shrunk (empirical Bayes) crash estimate;
   * a group of similar untreated sites removes area-wide trends.
 The estimator is Hauer's (Observational Before-After Studies in Road Safety,
-1997), as used in the Highway Safety Manual.
+1997), as used in the Highway Safety Manual. Its usual 95% range is a normal
+approximation that is too confident with few crashes, so the range here is exact:
+the factors at which seeing this few, or this many, crashes has a 2.5% chance.
 """
 
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass
+
+from .stats import nb_cdf
 
 MIN_COMPARISON_CRASHES = 10
 
@@ -25,6 +28,20 @@ class Evaluation:
     crash_factor: float | None = None  # below 1 means fewer crashes
     low: float | None = None
     high: float | None = None
+
+
+def _factor(at_least: float, chance: float, expected: float, shape: float) -> float:
+    """The crash factor at which this many crashes, or more, have the given chance."""
+    def seen(factor: float) -> float:
+        return 1 - nb_cdf(at_least - 1, factor * expected, shape)
+
+    low, high = 0.0, 1.0
+    while high < 1000 and seen(high) < chance:
+        high *= 2
+    for _ in range(50):
+        middle = (low + high) / 2
+        low, high = (middle, high) if seen(middle) < chance else (low, middle)
+    return high
 
 
 def evaluate(before_expected: float, before_variance: float, after: float,
@@ -45,10 +62,8 @@ def evaluate(before_expected: float, before_variance: float, after: float,
     rel_var = (before_variance / before_expected**2
                + 1 / comparison_before + 1 / comparison_after)
     factor = (after / expected) / (1 + rel_var)
-    # With zero crashes after, use one crash for the noise term so the range is not empty.
-    spread_from = max(after, 1.0)
-    sd = (spread_from / expected) * math.sqrt(1 / spread_from + rel_var) / (1 + rel_var)
-    low, high = max(0.0, factor - 1.96 * sd), factor + 1.96 * sd
+    low = _factor(after, 0.025, expected, 1 / rel_var) if after > 0 else 0.0
+    high = _factor(after + 1, 0.975, expected, 1 / rel_var)
     if high < 1:
         verdict, reason = "REDUCED", "Crashes fell by more than chance and area trends explain."
     elif low > 1:

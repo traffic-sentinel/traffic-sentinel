@@ -8,6 +8,7 @@ unless marked *not verified*.
 | Source | What | Licence | Limits |
 |---|---|---|---|
 | [Open-Meteo](https://open-meteo.com/) | Rain, visibility, gusts, 6-hour outlook | CC BY 4.0 | **The free service is non-commercial.** Buy a plan, or switch to a source that allows it, before the first paying council |
+| [MET Norway](https://api.met.no/doc/TermsOfService) (optional, `TS_WEATHER_SOURCE=met-norway`) | Rain now and for 6 hours | CC BY 4.0, commercial use allowed | Needs an identifying User-Agent; no visibility for this region |
 | [GDELT](https://www.gdeltproject.org/) | News headlines and links | Free with attribution | One request per 5 seconds; often answers 429. Media attention, not a crash count |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) via Overpass | Signals, crossings, calming, schools within 8 km | ODbL 1.0 | Volunteer mapping has gaps. Shared server: one city at a time, daily |
 | [WHO GHO](https://www.who.int/data/gho) | `RS_196`, `RS_198`: deaths and rate, with range | *Not verified*; the code assumes CC BY-NC-SA 3.0 IGO | Modelled. Newest year 2023 for the rate, 2021 for the count. **Confirm commercial use** |

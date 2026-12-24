@@ -13,6 +13,7 @@ const country = () => data.countries.find((c) => c.code === code) || data.countr
 
 // ── Map ─────────────────────────────────────────────────────────────────────
 const map = L.map("map", { scrollWheelZoom: false, preferCanvas: true });
+map.attributionControl.setPrefix(`<a href="https://leafletjs.com">Leaflet</a>`);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map);
 map.setView([0.3, 32.6], 7);
 const survey = L.layerGroup().addTo(map), roads = L.layerGroup().addTo(map), cities = L.layerGroup().addTo(map);
@@ -36,9 +37,13 @@ function ago(stamp) {
   return new Date(stamp).toLocaleDateString(lang, { day: "numeric", month: "short", year: "numeric" });
 }
 
+const older = (stamp, minutes) => Date.now() - new Date(stamp) > minutes * 60000;
+// A static copy can outlive its last build, so age is judged here and not when the page was built.
+const state = (f) => (f.status === "LIVE" && older(f.last_synced, f.stale_minutes) ? "STALE" : f.status);
+
 // ── Drawing ─────────────────────────────────────────────────────────────────
 function weatherText(w) {
-  if (!w) return `<span>${t("noWeather")}</span>`;
+  if (!w || older(w.observed_at, 180)) return `<span>${t("noWeather")}</span>`; // never call old rain "now"
   const now = w.advisories.find((a) => a.when === "now") || w.advisories[0];
   if (now) return `<span class="warn">${t(`${now.kind}_${now.when}`)}</span>`;
   const rain = w.rain_mm > 0 ? t("rain", { v: w.rain_mm }) : t("noRain");
@@ -139,7 +144,7 @@ function drawRest() {
     w: s.places.filter((p) => ["weekly", "daily"].includes(p.crash_frequency)).length, h: s.places.filter((p) => p.minutes_to_help >= 60).length });
   const every = (m) => (m < 120 ? t("mins", { n: m }) : t("hours", { n: m / 60 }));
   $("fresh").innerHTML = `<thead><tr>${["source", "state", "synced", "covers", "every", "licence"].map((k) => `<th>${t(k)}</th>`).join("")}</tr></thead><tbody>${
-    data.freshness.map((f) => `<tr><td><a href="${esc(f.link)}" rel="noopener">${esc(f.title)}</a><br><small>${esc(f.note)}</small></td><td class="state ${esc(f.status)}">${t(f.status)}${f.status === "PARTIAL" ? ` (${esc(f.covered)})` : ""}</td><td>${ago(f.last_synced)}</td><td>${ago(f.newest_observation)}</td><td>${every(f.refresh_minutes)}</td><td>${esc(f.licence)}</td></tr>`).join("")}</tbody>`;
+    data.freshness.map((f) => `<tr><td><a href="${esc(f.link)}" rel="noopener">${esc(f.title)}</a><br><small>${esc(f.note)}</small></td><td class="state ${esc(state(f))}">${t(state(f))}${f.status === "PARTIAL" ? ` (${esc(f.covered)})` : ""}</td><td>${ago(f.last_synced)}</td><td>${ago(f.newest_observation)}</td><td>${every(f.refresh_minutes)}</td><td>${esc(f.licence)}</td></tr>`).join("")}</tbody>`;
 }
 
 // ── Loading ─────────────────────────────────────────────────────────────────
