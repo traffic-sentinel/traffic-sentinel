@@ -24,10 +24,12 @@ issue. No council data is needed to show a flaw.
 
 - Rate limits are in memory: one process only, reset on restart.
 - Someone with full database access could rewrite the whole audit chain, or cut
-  off its newest entries. Note the chain's head hash somewhere else each month.
+  off its newest entries. Every printed report therefore carries a fingerprint of the
+  trail. Keep a report outside the system each month, and check it under Admin.
 - The USSD secret is in a URL. Keep access logs private, and restrict the route to
   the provider's addresses at the proxy.
-- Keys are shared secrets, not personal logins. Issue one per person. Single
+- Keys are shared secrets, not personal logins. Issue one per person: the audit trail
+  shows the key's label beside each change. Single
   sign-on is on the roadmap.
 - No independent security test has been done.
 

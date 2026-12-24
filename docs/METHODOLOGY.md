@@ -33,9 +33,21 @@ counts does give the published answers.
 **Checked on real crashes.** Tested on 118,786 injury crashes in New York, with the
 weak points written down: [VALIDATION.md](VALIDATION.md).
 
-**Limits.** Traffic volume is not accounted for, so a busy junction may rank
+**Limits.** The ranking does not account for traffic volume, so a busy junction may rank
 high because it is busy. Some regression to the mean can remain. The ranking says
 where to look, not why crashes happen.
+
+## Crashes compared with traffic
+
+When a site's traffic has been counted in all 24 hours of the day (at least 30 minutes
+in each), the console and the report also show vehicles a day and crashes per million
+vehicles. Anything less gives no figure: a morning count is not stretched into a day.
+The newest two weeks of each camera are used, and cameras at a site are added together,
+so give each counting line its own camera name and do not count a vehicle twice.
+
+This helps to tell a dangerous junction from a busy one. **It does not change the
+ranking.** Crashes do not rise in step with traffic, so a rate alone favours busy roads.
+Pedestrians are not counted as vehicles.
 
 ## Crash clusters
 

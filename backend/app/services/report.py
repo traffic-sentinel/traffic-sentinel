@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 
 from sqlalchemy.orm import Session
 
+from .. import audit
 from ..database import utcnow
 from ..models import Authority
 from . import insight
@@ -49,12 +50,19 @@ def render_report(db: Session, authority: Authority, years: int) -> str:
     else:
         parts.append(f"<p>Injury crashes from {ranking['from']:%d %b %Y} to {ranking['to']:%d %b %Y}. "
                      "“Expected” corrects each site for chance, using similar sites.</p>")
+        measured = [s for s in ranking["sites"] if s["crashes_per_million_vehicles"] is not None]
         parts.append(_table(
             ["Site", "Group", "Crashes", "Expected a year", "Similar sites a year", "Result"],
             [[s["name"], s["reference_group"].replace("_", " "), f"{s['crashes']:g}",
               "–" if s["expected_per_year"] is None else f"{s['expected_per_year']:.1f}",
               "–" if s["group_mean_per_year"] is None else f"{s['group_mean_per_year']:.1f}",
               WORDS[s["status"]]] for s in ranking["sites"][:20]], {2, 3, 4}))
+        if measured:
+            parts.append("<h2>Crashes compared with traffic</h2><p>Only sites counted through all 24 hours "
+                         "of the day are listed. This does not change the ranking.</p>")
+            parts.append(_table(["Site", "Vehicles a day", "Crashes per million vehicles"],
+                                [[s["name"], f"{s['vehicles_per_day']:,.0f}",
+                                  f"{s['crashes_per_million_vehicles']:.2f}"] for s in measured[:20]], {1, 2}))
     if groups:
         parts.append("<h2>Clusters away from known sites</h2>")
         parts.append(_table(["Location", "Crashes", "Fatal"],
@@ -62,7 +70,13 @@ def render_report(db: Session, authority: Authority, years: int) -> str:
                              for g in groups[:15]], {1, 2}))
     parts.append("<h2>How to read this</h2><p>A priority site has more crashes than similar sites, by more "
                  "than chance is likely to explain. It is a reason to inspect the site, not proof of a cause. "
-                 "Traffic volume is not accounted for. Crashes nobody reported are not here.</p>")
+                 "The ranking does not account for traffic volume. Crashes nobody reported are not here.</p>")
+    mark = audit.newest(db, authority.id)
+    if mark:
+        code = " ".join(mark[1][i:i + 4] for i in range(0, len(mark[1]), 4))
+        parts.append(f"<h2>Check this report later</h2><p>Audit record {mark[0]}, fingerprint "
+                     f"<strong>{code}</strong>. Enter both in the console to see whether the audit trail "
+                     "up to this point has been altered since. Keep this page outside the system.</p>")
     return (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" '
             f'content="width=device-width"><title>Road safety report: {escape(authority.name)}</title>'
             f"<style>{STYLE}</style><body>{''.join(parts)}</body></html>")

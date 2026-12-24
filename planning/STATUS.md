@@ -16,6 +16,7 @@ Last updated 24 December 2026. ✅ done · ⏳ next · ✋ needs a person
 - ✅ Public portal in 3 languages; council console
 - ✅ Camera counter (tested on a generated video file; accuracy on real traffic unknown)
 - ✅ Crash form for officers that works offline
+- ✅ Fingerprint on every report, so a rewritten audit trail can be detected
 - ✅ Weather source that allows commercial use, as a setting
 - ✅ Government pack, privacy and security documents
 
@@ -45,7 +46,8 @@ Last updated 24 December 2026. ✅ done · ⏳ next · ✋ needs a person
 
 ## Next to build
 
-1. ⏳ Traffic volume in the ranking, once counts exist for most sites
+1. ⏳ Traffic volume inside the ranking, once counts exist for most sites. Crashes per
+   million vehicles are already shown beside it
 2. ⏳ Measure the camera counter against human counts
 3. ⏳ Personal logins (single sign-on) in place of shared keys
 4. ⏳ Amharic, Kinyarwanda, Luganda and Runyankole, with native speakers

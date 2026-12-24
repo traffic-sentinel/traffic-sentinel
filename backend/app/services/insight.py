@@ -13,9 +13,10 @@ from sqlalchemy.orm import Session
 from analysis.evaluation import evaluate, expected_before
 from analysis.hotspots import Point, find_clusters
 from analysis.screening import SiteCount, screen
+from analysis.volume import crashes_per_million, vehicles_per_day
 
 from ..database import utcnow
-from ..models import Authority, Crash, Intervention, Site
+from ..models import Authority, Crash, Intervention, Site, TrafficCount
 
 INJURY = ("fatal", "serious", "slight")
 
@@ -31,6 +32,28 @@ def _counts(db: Session, authority: Authority, start: datetime, end: datetime,
             Crash.authority_id == authority.id, Crash.site_id.is_not(None),
             Crash.occurred_at >= start, Crash.occurred_at < end, Crash.severity.in_(severities))
         .group_by(Crash.site_id)).all())
+
+
+def daily_vehicles(db: Session, authority: Authority) -> dict[str, float]:
+    """Vehicles a day at each site whose cameras all cover the whole day.
+
+    Uses the newest two weeks of each camera. Each camera name is one counting line,
+    and the lines at a site are added together.
+    """
+    zone, totals = ZoneInfo(authority.timezone), {}
+    cameras = db.execute(
+        select(TrafficCount.site_id, TrafficCount.camera, func.max(TrafficCount.started_at))
+        .where(TrafficCount.authority_id == authority.id)
+        .group_by(TrafficCount.site_id, TrafficCount.camera)).all()
+    for site, camera, newest in cameras:
+        rows = db.scalars(select(TrafficCount).where(
+            TrafficCount.site_id == site, TrafficCount.camera == camera,
+            TrafficCount.started_at > newest - timedelta(days=14)))
+        daily = vehicles_per_day([
+            (r.started_at.astimezone(zone), r.minutes,
+             sum(n for kind, n in r.counts.items() if kind != "pedestrian")) for r in rows])
+        totals.setdefault(site, []).append(daily)
+    return {site: sum(lines) for site, lines in totals.items() if None not in lines}
 
 
 def screening(db: Session, authority: Authority, years: int, severities: tuple[str, ...]) -> dict:
@@ -51,8 +74,11 @@ def screening(db: Session, authority: Authority, years: int, severities: tuple[s
     counts = _counts(db, authority, start, end, severities)
     ranked = screen([SiteCount(s.id, s.reference_group, counts.get(s.id, 0))
                      for s in sites.values()], covered)
+    traffic = daily_vehicles(db, authority)
     rows = [{**asdict(r), "name": sites[r.site_id].name, "lat": sites[r.site_id].lat,
-             "lon": sites[r.site_id].lon} for r in ranked]
+             "lon": sites[r.site_id].lon, "vehicles_per_day": traffic.get(r.site_id),
+             "crashes_per_million_vehicles": crashes_per_million(
+                 r.crashes, traffic.get(r.site_id, 0), covered)} for r in ranked]
     return {"status": "OK", "from": start, "to": newest, "years": round(covered, 2),
             "severities": severities, "sites": rows,
             "method": "HSM method of moments (docs/METHODOLOGY.md)"}

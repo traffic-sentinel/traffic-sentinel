@@ -1,4 +1,5 @@
 import random
+import re
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -26,7 +27,8 @@ def crash(ref, when="2026-01-05T08:00:00", severity="serious", lat=0.31, lon=32.
 
 @pytest.mark.parametrize("path", ["", "/crashes", "/sites", "/screening", "/clusters", "/patterns",
                                   "/interventions", "/hazards", "/report", "/export/crashes.csv",
-                                  "/export/screening.geojson", "/keys", "/audit"])
+                                  "/export/screening.geojson", "/keys", "/audit",
+                                  "/audit/check?number=1&fingerprint=00000000000000000000"])
 def test_every_council_route_needs_the_right_key(client, keys, path):
     assert client.get(K + path).status_code == 401
     assert client.get(K + path, headers={"Authorization": "Bearer ts_wrong"}).status_code == 401
@@ -301,3 +303,47 @@ def test_hardening(client, monkeypatch):
     from fastapi.testclient import TestClient
     live = TestClient(create_app())
     assert live.get("/openapi.json").status_code == 404 and live.get("/docs").status_code == 404
+
+
+def test_crash_rate_appears_only_when_the_whole_day_is_counted(client, keys, busy_council):
+    def send(site, hours, camera="a"):
+        for h in range(hours):
+            body = {"site_id": site, "camera": camera, "started_at": f"2026-06-01T{h:02}:00:00", "minutes": 60,
+                    "counts": {"motorcycle": 60, "car": 40, "pedestrian": 500}, "method": "manual"}
+            assert client.post(f"{K}/counts", headers=keys["editor"], json=body).status_code == 201
+
+    send(busy_council[0], 24)
+    send(busy_council[1], 23)
+    sites = {s["site_id"]: s for s in
+             client.get(f"{K}/screening?years=3", headers=keys["viewer"]).json()["sites"]}
+    full = sites[busy_council[0]]
+    assert full["vehicles_per_day"] == pytest.approx(2400)
+    assert full["crashes_per_million_vehicles"] == pytest.approx(
+        full["crashes"] * 1e6 / (2400 * 365.25 * 3), rel=0.01)
+    assert sites[busy_council[1]]["vehicles_per_day"] is None
+    assert "Crashes per million vehicles" in client.get(f"{K}/report", headers=keys["viewer"]).text
+    send(busy_council[0], 5, camera="b")  # a second line not yet covering the day: no figure
+    again = client.get(f"{K}/screening?years=3", headers=keys["viewer"]).json()["sites"]
+    assert all(s["vehicles_per_day"] is None for s in again)
+
+
+def test_report_fingerprint_exposes_a_rewritten_trail(client, keys, sessions):
+    from backend.app import audit
+
+    for ref in ("A", "B"):
+        upload(client, keys["editor"], HEAD + crash(ref))
+    page = client.get(f"{K}/report", headers=keys["viewer"]).text
+    number, code = re.search(r"Audit record (\d+), fingerprint <strong>([0-9a-f ]+)</strong>", page).groups()
+    url = f"{K}/audit/check?number={number}&fingerprint={code}"
+    upload(client, keys["editor"], HEAD + crash("C"))
+    assert client.get(url, headers=keys["viewer"]).json() == {"matches": True}
+    assert client.get(url.replace(f"number={number}", "number=1"), headers=keys["viewer"]).json() == {"matches": False}
+    with sessions() as db:  # someone with the whole database rebuilds a chain that looks intact
+        previous = audit.GENESIS
+        for e in db.scalars(select(AuditEvent).order_by(AuditEvent.seq)):
+            e.detail, e.previous_hash = {**e.detail, "added": 9}, previous
+            previous = e.hash = audit._digest(e.seq, e.at, e.actor, e.action, e.detail, previous)
+        db.commit()
+    trail = client.get(f"{K}/audit", headers=keys["admin"]).json()
+    assert trail["chain"]["intact"] and trail["events"][0]["who"] == "editor"
+    assert client.get(url, headers=keys["viewer"]).json() == {"matches": False}

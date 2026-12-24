@@ -10,9 +10,10 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .database import utcnow
-from .models import AuditEvent, Authority
+from .models import ApiKey, AuditEvent, Authority
 
 GENESIS = "0" * 64
+FINGERPRINT = 20  # characters printed on reports: 80 bits, too many to forge
 
 
 def _digest(seq: int, at: datetime, actor: str, action: str, detail: dict, previous: str) -> str:
@@ -45,3 +46,25 @@ def verify(db: Session, authority_id: str) -> dict:
             return {"intact": False, "broken_at": expected, "head": previous}
         previous, expected = e.hash, expected + 1
     return {"intact": True, "events": expected - 1, "head": previous}
+
+
+def newest(db: Session, authority_id: str) -> tuple[int, str] | None:
+    """The number and fingerprint of the last event, to print outside the system."""
+    last = db.scalar(select(AuditEvent).where(AuditEvent.authority_id == authority_id)
+                     .order_by(AuditEvent.seq.desc()).limit(1))
+    return (last.seq, last.hash[:FINGERPRINT]) if last else None
+
+
+def matches(db: Session, authority_id: str, seq: int, fingerprint: str) -> bool:
+    """Is a fingerprint noted earlier still part of today's intact trail?"""
+    event = db.scalar(select(AuditEvent).where(AuditEvent.authority_id == authority_id,
+                                               AuditEvent.seq == seq))
+    noted = "".join(fingerprint.split()).lower()
+    return (event is not None and len(noted) >= FINGERPRINT and event.hash.startswith(noted)
+            and verify(db, authority_id)["intact"])
+
+
+def key_labels(db: Session, authority_id: str) -> dict[str, str]:
+    """Actor as stored in the trail -> the label the council gave that key."""
+    return {f"{k.role}:{k.id[:8]}": k.label
+            for k in db.scalars(select(ApiKey).where(ApiKey.authority_id == authority_id))}

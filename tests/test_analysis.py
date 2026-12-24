@@ -2,6 +2,7 @@
 
 import math
 import random
+from datetime import datetime, timedelta
 from statistics import fmean, variance
 
 import pytest
@@ -11,6 +12,7 @@ from analysis.grid import Grid
 from analysis.hotspots import Point, find_clusters
 from analysis.screening import SiteCount, adjust, epdo_score, screen
 from analysis.stats import gamma_sf, haversine_m, nb_cdf
+from analysis.volume import crashes_per_million, vehicles_per_day
 
 # HSM Exhibits 4-50, 4-51 and 4-53: site -> (observed crashes/year, published adjusted value).
 # The variances printed in Exhibit 4-52 (10.5 and 18.8) do not follow from these
@@ -151,3 +153,15 @@ def test_grid_finds_the_same_points_as_measuring_every_distance(lat):
     for here in points[:100] + [(lat + .0041, 32.5841), (lat - .0041, 32.5759)]:
         slow = sorted((d, i) for i, p in enumerate(points) if (d := haversine_m(*here, *p)) <= 50)
         assert sorted(grid.near(*here)) == slow
+
+
+def test_vehicles_per_day_needs_the_whole_day():
+    day = datetime(2026, 12, 1)
+    hourly = [(day + timedelta(hours=h), 60, 10 * h) for h in range(24)]
+    assert vehicles_per_day(hourly) == pytest.approx(sum(10 * h for h in range(24)))
+    assert vehicles_per_day(hourly * 2) == pytest.approx(2760)  # a second day is averaged, not added
+    assert vehicles_per_day(hourly[:-1]) is None and vehicles_per_day([]) is None
+    assert vehicles_per_day([(day + timedelta(hours=7, minutes=20), 1440, 5000)]) == pytest.approx(5000)
+    assert vehicles_per_day([(t, 15, n / 4) for t, _, n in hourly]) is None
+    assert crashes_per_million(10, 1e6 / 365.25, 2) == pytest.approx(5)
+    assert crashes_per_million(10, 0, 2) is None

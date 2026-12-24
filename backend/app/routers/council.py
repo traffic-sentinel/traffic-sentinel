@@ -336,5 +336,15 @@ def revoke_key(a: Admin, key_id: str) -> None:
 def get_audit(a: Admin, size: Limit = 100) -> dict:
     events = a.db.scalars(select(AuditEvent).where(AuditEvent.authority_id == a.authority.id)
                           .order_by(AuditEvent.seq.desc()).limit(size))
+    labels = audit.key_labels(a.db, a.authority.id)
     return {"chain": audit.verify(a.db, a.authority.id),
-            "events": [row_dict(e, "seq", "at", "actor", "action", "detail", "hash") for e in events]}
+            "events": [{**row_dict(e, "seq", "at", "actor", "action", "detail", "hash"),
+                        "who": labels.get(e.actor, "Operator" if e.actor.startswith("platform") else e.actor)}
+                       for e in events]}
+
+
+@router.get("/audit/check")
+def check_fingerprint(a: Viewer, number: Annotated[int, Query(ge=1)],
+                      fingerprint: Annotated[str, Query(min_length=20, max_length=100)]) -> dict:
+    """Compare the fingerprint printed on an old report with today's trail."""
+    return {"matches": audit.matches(a.db, a.authority.id, number, fingerprint)}

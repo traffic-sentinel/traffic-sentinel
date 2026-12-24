@@ -75,6 +75,10 @@ has not been tried on a live short code.
 `pg_dump --format=custom "$DATABASE_URL" > backup.dump`, daily, stored in the
 same country as the data. Practise a restore before going live.
 
+Restore into a new, empty database: `pg_restore --no-owner -d "$NEW_DATABASE_URL" backup.dump`.
+Then open Admin and check that the audit trail is intact and that the fingerprint on
+your latest printed report still matches.
+
 ## By hand
 
 ```bash
