@@ -85,7 +85,7 @@ tests/       Test suite
 archive/     The June 2026 prototype and an Ethiopian teaching dataset
 ```
 
-More: [architecture](docs/ARCHITECTURE.md) · [method](docs/METHODOLOGY.md) ·
+More: [screenshots](docs/SCREENSHOTS.md) · [architecture](docs/ARCHITECTURE.md) · [method](docs/METHODOLOGY.md) ·
 [privacy](docs/PRIVACY.md) · [security](SECURITY.md) ·
 [for councils](docs/government/README.md) · [status](planning/STATUS.md)
 
