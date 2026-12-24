@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from analysis.evaluation import evaluate
+from analysis.evaluation import evaluate, expected_before
 from analysis.hotspots import Point, find_clusters
 from analysis.screening import SiteCount, screen
 
@@ -115,14 +115,10 @@ def evaluate_intervention(db: Session, authority: Authority, item: Intervention,
     mine = ranked[item.site_id]
     if mine.expected_per_year is None:
         return {"verdict": "NOT_ENOUGH_DATA", "reason": mine.reason}
-    observed, expected, mean = mine.crashes, mine.expected_per_year, mine.group_mean_per_year
-    # Posterior variance of a gamma-Poisson estimate: (1 - weight) * expected.
-    weight = 1.0 if observed == mean else (observed - expected) / (observed - mean)
+    expected, spread = expected_before(mine, len(peers))
     untreated = [s.id for s in peers if s.id not in treated]
-    # The group mean is itself an estimate, so the variance never drops to zero.
-    spread = max(1 - weight, 1 / len(peers)) * expected
     result = evaluate(expected, spread, after.get(item.site_id, 0),
                       sum(before.get(s, 0) for s in untreated),
                       sum(after.get(s, 0) for s in untreated))
-    return {**asdict(result), "days_each_side": window.days, "crashes_before": observed,
+    return {**asdict(result), "days_each_side": window.days, "crashes_before": mine.crashes,
             "comparison_sites": len(untreated)}

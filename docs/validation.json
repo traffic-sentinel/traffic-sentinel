@@ -1,0 +1,300 @@
+{
+ "source": "https://data.cityofnewyork.us/resource/h9gi-nx95.json",
+ "junctions": 40068,
+ "matched_pct": {
+  "2017": 98.8,
+  "2018": 99.0,
+  "2019": 98.7,
+  "2021": 98.5,
+  "2022": 98.4,
+  "2023": 98.5
+ },
+ "studies": [
+  {
+   "before": [
+    2017,
+    2018,
+    2019
+   ],
+   "after": [
+    2021,
+    2022,
+    2023
+   ],
+   "crashes_before": 62849,
+   "crashes_after": 55937,
+   "flagged": {
+    "PRIORITY": {
+     "junctions": 4475,
+     "share_of_later_crashes_pct": 42.6,
+     "later_crashes_vs_average": 3.58
+    },
+    "WATCH": {
+     "junctions": 6713,
+     "share_of_later_crashes_pct": 23.5,
+     "later_crashes_vs_average": 1.43
+    },
+    "TYPICAL": {
+     "junctions": 28880,
+     "share_of_later_crashes_pct": 33.9,
+     "later_crashes_vs_average": 0.47
+    }
+   },
+   "worst": [
+    {
+     "junctions": 20,
+     "happened": 625,
+     "raw_count_predicts": 780,
+     "we_predict": 646
+    },
+    {
+     "junctions": 100,
+     "happened": 2238,
+     "raw_count_predicts": 2639,
+     "we_predict": 2184
+    },
+    {
+     "junctions": 500,
+     "happened": 6821,
+     "raw_count_predicts": 8296,
+     "we_predict": 6886
+    }
+   ],
+   "no_known_works": {
+    "worst_100": {
+     "sites": 100,
+     "ours_reduced_pct": 7.0,
+     "ours_increased_pct": 9.0,
+     "naive_reduced_pct": 23.0,
+     "naive_increased_pct": 1.0
+    },
+    "worst_1000": {
+     "sites": 1000,
+     "ours_reduced_pct": 4.2,
+     "ours_increased_pct": 4.0,
+     "naive_reduced_pct": 13.6,
+     "naive_increased_pct": 0.6
+    },
+    "random_with_5_or_more": {
+     "sites": 1000,
+     "ours_reduced_pct": 1.5,
+     "ours_increased_pct": 2.8,
+     "naive_reduced_pct": 6.2,
+     "naive_increased_pct": 0.3
+    }
+   }
+  },
+  {
+   "before": [
+    2017,
+    2018
+   ],
+   "after": [
+    2022,
+    2023
+   ],
+   "crashes_before": 41529,
+   "crashes_after": 37964,
+   "flagged": {
+    "PRIORITY": {
+     "junctions": 4016,
+     "share_of_later_crashes_pct": 37.8,
+     "later_crashes_vs_average": 3.64
+    },
+    "WATCH": {
+     "junctions": 8561,
+     "share_of_later_crashes_pct": 29.1,
+     "later_crashes_vs_average": 1.38
+    },
+    "TYPICAL": {
+     "junctions": 27491,
+     "share_of_later_crashes_pct": 33.0,
+     "later_crashes_vs_average": 0.48
+    }
+   },
+   "worst": [
+    {
+     "junctions": 20,
+     "happened": 400,
+     "raw_count_predicts": 539,
+     "we_predict": 410
+    },
+    {
+     "junctions": 100,
+     "happened": 1455,
+     "raw_count_predicts": 1840,
+     "we_predict": 1398
+    },
+    {
+     "junctions": 500,
+     "happened": 4375,
+     "raw_count_predicts": 5781,
+     "we_predict": 4434
+    }
+   ],
+   "no_known_works": {
+    "worst_100": {
+     "sites": 100,
+     "ours_reduced_pct": 3.0,
+     "ours_increased_pct": 8.0,
+     "naive_reduced_pct": 18.0,
+     "naive_increased_pct": 1.0
+    },
+    "worst_1000": {
+     "sites": 1000,
+     "ours_reduced_pct": 3.2,
+     "ours_increased_pct": 4.1,
+     "naive_reduced_pct": 10.0,
+     "naive_increased_pct": 0.5
+    },
+    "random_with_5_or_more": {
+     "sites": 1000,
+     "ours_reduced_pct": 1.4,
+     "ours_increased_pct": 3.7,
+     "naive_reduced_pct": 7.3,
+     "naive_increased_pct": 0.4
+    }
+   }
+  },
+  {
+   "before": [
+    2018
+   ],
+   "after": [
+    2019
+   ],
+   "crashes_before": 21443,
+   "crashes_after": 21320,
+   "flagged": {
+    "PRIORITY": {
+     "junctions": 2238,
+     "share_of_later_crashes_pct": 27.5,
+     "later_crashes_vs_average": 4.53
+    },
+    "WATCH": {
+     "junctions": 9625,
+     "share_of_later_crashes_pct": 38.3,
+     "later_crashes_vs_average": 1.48
+    },
+    "TYPICAL": {
+     "junctions": 28205,
+     "share_of_later_crashes_pct": 34.2,
+     "later_crashes_vs_average": 0.5
+    }
+   },
+   "worst": [
+    {
+     "junctions": 20,
+     "happened": 250,
+     "raw_count_predicts": 333,
+     "we_predict": 210
+    },
+    {
+     "junctions": 100,
+     "happened": 788,
+     "raw_count_predicts": 1144,
+     "we_predict": 714
+    },
+    {
+     "junctions": 500,
+     "happened": 2436,
+     "raw_count_predicts": 3510,
+     "we_predict": 2237
+    }
+   ],
+   "no_known_works": {
+    "worst_100": {
+     "sites": 100,
+     "ours_reduced_pct": 1.0,
+     "ours_increased_pct": 4.0,
+     "naive_reduced_pct": 9.0,
+     "naive_increased_pct": 0.0
+    },
+    "worst_1000": {
+     "sites": 1000,
+     "ours_reduced_pct": 0.2,
+     "ours_increased_pct": 2.7,
+     "naive_reduced_pct": 2.5,
+     "naive_increased_pct": 0.4
+    },
+    "random_with_5_or_more": {
+     "sites": 588,
+     "ours_reduced_pct": 0.3,
+     "ours_increased_pct": 3.4,
+     "naive_reduced_pct": 4.3,
+     "naive_increased_pct": 0.5
+    }
+   }
+  },
+  {
+   "before": [
+    2022
+   ],
+   "after": [
+    2023
+   ],
+   "crashes_before": 18315,
+   "crashes_after": 19649,
+   "flagged": {
+    "PRIORITY": {
+     "junctions": 2414,
+     "share_of_later_crashes_pct": 27.0,
+     "later_crashes_vs_average": 4.36
+    },
+    "WATCH": {
+     "junctions": 8423,
+     "share_of_later_crashes_pct": 36.4,
+     "later_crashes_vs_average": 1.54
+    },
+    "TYPICAL": {
+     "junctions": 29231,
+     "share_of_later_crashes_pct": 36.6,
+     "later_crashes_vs_average": 0.52
+    }
+   },
+   "worst": [
+    {
+     "junctions": 20,
+     "happened": 229,
+     "raw_count_predicts": 339,
+     "we_predict": 205
+    },
+    {
+     "junctions": 100,
+     "happened": 740,
+     "raw_count_predicts": 1069,
+     "we_predict": 651
+    },
+    {
+     "junctions": 500,
+     "happened": 2215,
+     "raw_count_predicts": 3272,
+     "we_predict": 1994
+    }
+   ],
+   "no_known_works": {
+    "worst_100": {
+     "sites": 100,
+     "ours_reduced_pct": 1.0,
+     "ours_increased_pct": 4.0,
+     "naive_reduced_pct": 5.0,
+     "naive_increased_pct": 0.0
+    },
+    "worst_1000": {
+     "sites": 1000,
+     "ours_reduced_pct": 0.1,
+     "ours_increased_pct": 3.2,
+     "naive_reduced_pct": 1.4,
+     "naive_increased_pct": 0.2
+    },
+    "random_with_5_or_more": {
+     "sites": 392,
+     "ours_reduced_pct": 0.3,
+     "ours_increased_pct": 4.8,
+     "naive_reduced_pct": 3.6,
+     "naive_increased_pct": 0.0
+    }
+   }
+  }
+ ]
+}

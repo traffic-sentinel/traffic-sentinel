@@ -1,11 +1,13 @@
 """The screening maths is checked against the Highway Safety Manual's own example."""
 
 import math
+import random
 from statistics import fmean, variance
 
 import pytest
 
 from analysis.evaluation import benefit_cost_ratio, evaluate, present_value
+from analysis.grid import Grid
 from analysis.hotspots import Point, find_clusters
 from analysis.screening import SiteCount, adjust, epdo_score, screen
 from analysis.stats import gamma_sf, haversine_m, nb_cdf
@@ -139,3 +141,13 @@ def test_clusters_are_compact_and_do_not_chain():
 
 def test_haversine():
     assert haversine_m(0, 0, 0, 1) == pytest.approx(111_195, rel=1e-3)
+
+
+@pytest.mark.parametrize("lat", [0.31, -4.3, 40.85])
+def test_grid_finds_the_same_points_as_measuring_every_distance(lat):
+    rng = random.Random(3)
+    points = [(lat + rng.uniform(-.004, .004), 32.58 + rng.uniform(-.004, .004)) for _ in range(400)]
+    grid = Grid(points, 50)
+    for here in points[:100] + [(lat + .0041, 32.5841), (lat - .0041, 32.5759)]:
+        slow = sorted((d, i) for i, p in enumerate(points) if (d := haversine_m(*here, *p)) <= 50)
+        assert sorted(grid.near(*here)) == slow

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .screening import ScreenedSite
 from .stats import nb_cdf
 
 MIN_COMPARISON_CRASHES = 10
@@ -28,6 +29,17 @@ class Evaluation:
     crash_factor: float | None = None  # below 1 means fewer crashes
     low: float | None = None
     high: float | None = None
+
+
+def expected_before(site: ScreenedSite, group_size: int) -> tuple[float, float]:
+    """Expected crashes before the works, with their variance, for a site screened with years=1."""
+    observed, expected, mean = site.crashes, site.expected_per_year, site.group_mean_per_year
+    if expected is None or mean is None:
+        raise ValueError(site.reason)
+    # Posterior variance of a gamma-Poisson estimate: (1 - weight) * expected.
+    weight = 1.0 if observed == mean else (observed - expected) / (observed - mean)
+    # The group mean is itself an estimate, so the variance never drops to zero.
+    return expected, max(1 - weight, 1 / group_size) * expected
 
 
 def _factor(at_least: float, chance: float, expected: float, shape: float) -> float:

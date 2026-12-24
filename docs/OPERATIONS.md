@@ -38,7 +38,9 @@ UTF-8 CSV with the header:
     KLA-2026-0001,2026-03-14T18:40,fatal,0.3136,32.5811,1,0,2,pedestrian|motorcycle
 
 Times without a zone are local. Add sites first. Importing a file again updates
-rows with the same `external_ref`. One bad row stops the whole file.
+rows with the same `external_ref`. One bad row stops the whole
+file. The console then lists the problems and offers to save the good rows only (API:
+`skip_bad_rows=true`). Skipped crashes are missing from every ranking until corrected.
 
 ## Record crashes in the field
 

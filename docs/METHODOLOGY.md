@@ -30,6 +30,9 @@ its worked example (Exhibit 4-53). The variances *printed* in the draft we read
 (Exhibit 4-52) do not follow from its own data; recomputing them from the raw
 counts does give the published answers.
 
+**Checked on real crashes.** Tested on 118,786 injury crashes in New York, with the
+weak points written down: [VALIDATION.md](VALIDATION.md).
+
 **Limits.** Traffic volume is not accounted for, so a busy junction may rank
 high because it is busy. Some regression to the mean can remain. The ranking says
 where to look, not why crashes happen.
@@ -53,6 +56,9 @@ visit.
 
 It says `REDUCED` only if the whole range is below no change. With small numbers
 the usual answer is `NO_CLEAR_CHANGE`, and that is honest.
+
+Two or three years each side work better than one. At the very busiest sites a verdict
+is strong evidence, not proof ([VALIDATION.md](VALIDATION.md)).
 
 ## Value for money
 

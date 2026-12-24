@@ -86,13 +86,15 @@ archive/     The June 2026 prototype and an Ethiopian teaching dataset
 ```
 
 More: [screenshots](docs/SCREENSHOTS.md) · [architecture](docs/ARCHITECTURE.md) · [method](docs/METHODOLOGY.md) ·
+[tests on real crashes](docs/VALIDATION.md) ·
 [privacy](docs/PRIVACY.md) · [security](SECURITY.md) ·
 [for councils](docs/government/README.md) · [status](planning/STATUS.md)
 
 ## Status
 
 Version 2 is working software with **no council using it yet**. Cities on the
-map are places with open data, not customers. What is unfinished:
+map are places with open data, not customers. The method has been tested on
+[real crashes from New York](docs/VALIDATION.md), not yet on East African records. What is unfinished:
 [planning/STATUS.md](planning/STATUS.md).
 
 ## Team

@@ -119,6 +119,19 @@ def test_one_bad_row_saves_nothing(client, keys, row, expect):
     assert client.get(K, headers=keys["viewer"]).json()["crashes"] == 0
 
 
+def test_good_rows_are_saved_only_on_request_and_the_rest_are_counted(client, keys):
+    text = HEAD + crash("GOOD") + crash("NOWHERE", lat="") + crash("SWAPPED", lat=32.58, lon=0.31)
+    refused = upload(client, keys["editor"], text).json()["detail"]
+    assert refused["valid_rows"] == 1 and len(refused["errors"]) == 2
+    url = f"{K}/crashes/import?dry_run=false&skip_bad_rows=true"
+    r = client.post(url, headers=keys["editor"], files={"file": ("c.csv", text, "text/csv")})
+    assert r.json() == {"added": 1, "updated": 0, "skipped": 2}
+    event = client.get(f"{K}/audit", headers=keys["admin"]).json()["events"][0]
+    assert event["detail"]["skipped"] == 2
+    for bad in (HEAD + crash("A", lat=""), "driver_name," + HEAD + "x," + crash("A")):
+        assert client.post(url, headers=keys["editor"], files={"file": ("c.csv", bad, "text/csv")}).status_code == 422
+
+
 def test_export_defuses_spreadsheet_formulas(client, keys):
     upload(client, keys["editor"], HEAD + crash("=cmd()") + crash("-2+3"))
     text = client.get(f"{K}/export/crashes.csv", headers=keys["admin"]).text

@@ -89,16 +89,18 @@ def add_crash(a: Editor, body: CrashIn) -> dict:
 
 
 @router.post("/crashes/import")
-def import_crashes(a: Editor, file: Annotated[UploadFile, File()], dry_run: bool = True) -> dict:
+def import_crashes(a: Editor, file: Annotated[UploadFile, File()], dry_run: bool = True,
+                   skip_bad_rows: bool = False) -> dict:
     cap = get_settings().max_upload_bytes
     raw = file.file.read(cap + 1)
     if len(raw) > cap:
         raise HTTPException(413, f"The file is larger than {cap // 1_000_000} MB.")
     try:
-        result = crash_service.import_csv(a.db, a.authority, raw, dry_run)
+        result = crash_service.import_csv(a.db, a.authority, raw, dry_run, skip_bad_rows)
     except crash_service.ImportRejected as exc:
         a.db.rollback()
-        raise HTTPException(422, {"message": str(exc), "errors": exc.errors}) from exc
+        raise HTTPException(422, {"message": str(exc), "errors": exc.errors,
+                                  "valid_rows": exc.valid_rows}) from exc
     if not dry_run:
         audit.record(a.db, a.authority.id, a.actor, "crash.import", **result)
         a.db.commit()

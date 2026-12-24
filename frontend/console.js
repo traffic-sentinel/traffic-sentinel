@@ -11,7 +11,7 @@ async function api(path, options = {}) {
   if (r.ok) return r.status === 204 ? null : (r.headers.get("content-type") || "").includes("json") ? r.json() : r.text();
   const detail = (await r.json().catch(() => ({}))).detail, error = new Error(
     typeof detail === "string" ? detail : detail?.message || (Array.isArray(detail) ? detail.map((d) => `${d.loc?.at(-1)}: ${d.msg}`).join("; ") : `Error ${r.status}`));
-  error.rows = detail?.errors || []; error.status = r.status;
+  error.rows = detail?.errors || []; error.valid = detail?.valid_rows || 0; error.status = r.status;
   throw error;
 }
 const say = (text) => { $("msg").textContent = text || ""; };
@@ -50,20 +50,26 @@ const VIEWS = {
     const top = Math.max(1, ...p.by_hour);
     v.innerHTML = `<h1>${p.crashes} crashes, ${p.deaths} deaths in 3 years</h1><h2>By hour of day</h2>
     <div class="scroll"><div style="display:flex;gap:2px;align-items:end;height:170px;min-width:560px" role="img" aria-label="Crashes by hour: ${p.by_hour.map((n, h) => `${h}h ${n}`).join(", ")}">${p.by_hour.map((n, h) => `<div style="flex:1;text-align:center" title="${h}:00 – ${n} crashes"><div style="height:${(135 * n) / top}px;background:var(--mark);border-radius:4px 4px 0 0"></div><small>${h}</small></div>`).join("")}</div></div>
-    ${can("editor") ? `<p style="margin-top:2rem"><a href="record.html">Record a crash in the field</a> (works offline)</p><h2>Import crashes</h2><p>CSV with the columns <code>external_ref, occurred_at, severity, lat, lon, deaths, serious_injuries, slight_injuries, road_users</code>. Remove names, phone numbers and number plates first; files that contain them are refused. Every file is checked before anything is saved.</p>
+    ${can("editor") ? `<p style="margin-top:2rem"><a href="record.html">Record a crash in the field</a> (works offline)</p><h2>Import crashes</h2><p>CSV with the columns <code>external_ref, occurred_at, severity, lat, lon, deaths, serious_injuries, slight_injuries, road_users</code>. Remove names, phone numbers and number plates first; files that contain them are refused. Every file is checked before anything is saved, and you decide what happens to rows with problems.</p>
     <div class="row"><input type="file" id="file" accept=".csv,text/csv" aria-label="Crash file"><button id="check">Check file</button><button id="save" class="go" disabled>Save crashes</button></div><div id="result" role="status"></div>` : ""}
     <h2 style="margin-top:2rem">Latest 50</h2>${table(["When", "Severity", "Road users", "#Deaths", "#Serious", "Reference"], rows.map((c) => [when(c.occurred_at), words(c.severity), c.road_users.map(words).join(", ") || "–", c.deaths, c.serious_injuries, esc(c.external_ref)]), "No crashes yet.")}
     ${can("admin") ? `<button id="csv" style="margin-top:1rem">Export all as CSV</button>` : ""}`;
     if ($("csv")) $("csv").onclick = guard(async () => download(`${slug}-crashes.csv`, await api("/export/crashes.csv"), "text/csv"));
     if (!$("file")) return;
-    const send = async (dry) => {
+    const send = async (dry, skip = false) => {
       const file = $("file").files[0]; if (!file) return say("Choose a file first.");
       say(); const body = new FormData(); body.append("file", file); $("save").disabled = true;
       try {
-        const r = await api(`/crashes/import?dry_run=${dry}`, { method: "POST", body });
+        const r = await api(`/crashes/import?dry_run=${dry}&skip_bad_rows=${skip}`, { method: "POST", body });
         $("result").innerHTML = dry ? `<p>${r.valid_rows} rows are ready to save.</p>` : ""; $("save").disabled = !dry;
-        if (!dry) { await show("Crashes"); say(`Saved: ${r.added} new, ${r.updated} updated.`); }
-      } catch (e) { $("result").innerHTML = `<p><b>${esc(e.message)}</b></p>` + table(["Row", "Problem"], e.rows.map((x) => [esc(x.line ?? x.external_ref), esc(x.problem)]), ""); }
+        if (!dry) { await show("Crashes"); say(`Saved: ${r.added} new, ${r.updated} updated${r.skipped ? `, ${r.skipped} skipped` : ""}.`); }
+      } catch (e) {
+        const bad = e.rows.map((x) => [x.line ? `line ${x.line}` : x.external_ref, x.problem]);
+        $("result").innerHTML = `<p><b>${esc(e.message)}</b></p>` + (e.valid && bad.length ? `<p>Best: correct the file and check it again. Or save the ${e.valid} good rows now. Rows left out are missing from every count and ranking until you correct them.</p><div class="row"><button id="bad">Download the problem list</button><button id="skip">Save the ${e.valid} good rows only</button></div>` : "")
+          + table(["Row", "Problem"], bad.slice(0, 50).map((x) => x.map(esc)), "") + (bad.length > 50 ? `<p>First 50 of ${bad.length} shown. The rest are in the download.</p>` : "");
+        if ($("bad")) $("bad").onclick = () => download("problem-rows.csv", "row,problem\n" + bad.map((x) => x.map((c) => `"${String(c).replace(/^[=+@-]/, "'$&").replaceAll('"', '""')}"`).join(",")).join("\n"), "text/csv");
+        if ($("skip")) $("skip").onclick = () => send(false, true);
+      }
     };
     $("file").onchange = () => { $("save").disabled = true; $("result").innerHTML = ""; };
     $("check").onclick = () => send(true); $("save").onclick = () => send(false);

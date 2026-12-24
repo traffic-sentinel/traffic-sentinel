@@ -6,6 +6,9 @@ Last updated 24 December 2026. ✅ done · ⏳ next · ✋ needs a person
 
 - ✅ Prototype audited and archived; reasons in `archive/README.md`
 - ✅ Statistics tested against the Highway Safety Manual's worked example
+- ✅ Method tested on 118,786 real injury crashes from New York, limits included
+  (`docs/VALIDATION.md`)
+- ✅ Whole system loaded with 18,199 real records; slow steps and bad-row handling fixed
 - ✅ Multi-council API: roles, isolation, audit trail, crash import, screening,
   clusters, project evaluation, reports, GIS export
 - ✅ Hazard reports by web and USSD (USSD tested locally only)
@@ -28,7 +31,10 @@ Last updated 24 December 2026. ✅ done · ⏳ next · ✋ needs a person
    live portal starts publishing every hour after that.
 5. ✋ **Hosting** for the full service, with the country decided first.
 6. ✋ Review of the French and Swahili text by native speakers.
-7. ✋ Company and ownership agreement: `docs/government/PROCUREMENT.md`.
+7. ✋ **Nairobi crash data for research.** Apply at
+   <https://microdata.worldbank.org/catalog/6249>. Read the terms: research only, no
+   passing on. It would test the ranking on an East African city.
+8. ✋ Company and ownership agreement: `docs/government/PROCUREMENT.md`.
 
 ## Leads
 

@@ -33,6 +33,12 @@ The raw file also held informants' age, sex, occupation, education, village and
 phone device ID. `scripts/build_survey_hotspots.py` drops all of that and rounds
 positions to about 100 m.
 
+## Used once, to test the method
+
+**New York City collisions**, [h9gi-nx95](https://data.cityofnewyork.us/Public-Safety/Motor-Vehicle-Collisions-Crashes/h9gi-nx95).
+Published openly by the city; the pages we read state no licence. We keep only our own
+totals. Results: [VALIDATION.md](VALIDATION.md).
+
 ## Corrected from the prototype
 
 - `RTA Dataset.csv` and `cleaned.csv` were described as Ugandan. They are from
@@ -47,7 +53,9 @@ positions to about 100 m.
 There is **no open, current, located crash feed** for any of the six countries
 that we know of. The World Bank has published
 [30,000 crash reports from Nairobi](https://blogs.worldbank.org/en/opendata/newly-released-dataset-maps-30-000-road-crashes-in-nairobi-using),
-found through crowdsourcing. It is a fixed dataset, not a feed; we have not yet
-checked its licence or fields. That data sits with the police and city authorities. KCCA
+found through crowdsourcing
+([catalogue](https://microdata.worldbank.org/catalog/6249), 2012-2023). It has places and
+times but no reliable injuries. The library labels it licensed: a person must apply, it is
+for research only, and it may not be passed on. Police-grade data sits with the police and city authorities. KCCA
 reports that 98% of 2024 records in the Kampala police system have GPS, so a
 data-sharing agreement is the most valuable next step for this project.

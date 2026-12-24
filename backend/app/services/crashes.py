@@ -1,10 +1,11 @@
-"""Crash import: strict, all-or-nothing, and safe to repeat."""
+"""Crash import: strict, safe to repeat, and never drops a row without saying so."""
 
 from __future__ import annotations
 
 import csv
 import io
 import re
+from collections.abc import Callable
 from datetime import UTC, datetime
 from zoneinfo import ZoneInfo
 
@@ -12,6 +13,7 @@ from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from analysis.grid import Grid
 from analysis.stats import haversine_m
 
 from ..database import utcnow
@@ -26,12 +28,13 @@ PERSONAL = re.compile(r"name|phone|tel|mobile|contact|address|plate|registration
 MAX_ROWS = 20_000
 MAX_KM = 80
 SITE_RADIUS_M = 50
+MAX_ERRORS = 5_000
 
 
 class ImportRejected(ValueError):
-    def __init__(self, message: str, errors: list[dict] | None = None):
+    def __init__(self, message: str, errors: list[dict] | None = None, valid_rows: int = 0):
         super().__init__(message)
-        self.errors = errors or []
+        self.errors, self.valid_rows = errors or [], valid_rows
 
 
 def as_utc(value: datetime, authority: Authority) -> datetime:
@@ -41,9 +44,16 @@ def as_utc(value: datetime, authority: Authority) -> datetime:
     return value.astimezone(UTC)
 
 
-def nearest_site(sites: list[Site], lat: float, lon: float) -> str | None:
-    best = min(((haversine_m(s.lat, s.lon, lat, lon), s.id) for s in sites), default=None)
-    return best[1] if best and best[0] <= SITE_RADIUS_M else None
+def site_finder(db: Session, authority: Authority) -> Callable[[float, float], str | None]:
+    """A function giving the nearest site within SITE_RADIUS_M of a crash, or None."""
+    sites = list(db.scalars(select(Site).where(Site.authority_id == authority.id).order_by(Site.id)))
+    grid = Grid([(s.lat, s.lon) for s in sites], SITE_RADIUS_M)
+
+    def nearest(lat: float, lon: float) -> str | None:
+        best = min(grid.near(lat, lon), default=None)
+        return sites[best[1]].id if best else None
+
+    return nearest
 
 
 def parse_csv(raw: bytes) -> tuple[list[CrashIn], list[dict]]:
@@ -98,7 +108,7 @@ def place_problem(authority: Authority, crash: CrashIn, now: datetime) -> str | 
 
 def store(db: Session, authority: Authority, crashes: list[CrashIn]) -> dict:
     """Insert new crashes and update known ones, matched on external_ref."""
-    sites = list(db.scalars(select(Site).where(Site.authority_id == authority.id)))
+    nearest_site = site_finder(db, authority)
     refs = [c.external_ref for c in crashes]
     known: dict[str, Crash] = {}
     for i in range(0, len(refs), 500):
@@ -115,30 +125,36 @@ def store(db: Session, authority: Authority, crashes: list[CrashIn]) -> dict:
             setattr(row, field, getattr(item, field))
         row.road_users = sorted(set(item.road_users))
         row.occurred_at = as_utc(item.occurred_at, authority)
-        row.site_id = nearest_site(sites, item.lat, item.lon)
+        row.site_id = nearest_site(item.lat, item.lon)
     db.flush()
     return {"added": added, "updated": len(crashes) - added}
 
 
-def import_csv(db: Session, authority: Authority, raw: bytes, dry_run: bool) -> dict:
-    crashes, errors = parse_csv(raw)
-    now = utcnow()
-    for crash in crashes:
+def import_csv(db: Session, authority: Authority, raw: bytes, dry_run: bool,
+               skip_bad_rows: bool = False) -> dict:
+    """One bad row stops the file, unless the council chose to save the good rows only."""
+    parsed, errors = parse_csv(raw)
+    now, crashes = utcnow(), []
+    for crash in parsed:
         problem = place_problem(authority, crash, now)
         if problem:
             errors.append({"external_ref": crash.external_ref, "problem": problem})
-    if errors:
-        raise ImportRejected(f"{len(errors)} rows have problems. Nothing was saved.", errors[:100])
+        else:
+            crashes.append(crash)
+    if errors and not (skip_bad_rows and crashes):
+        raise ImportRejected(f"{len(errors)} rows have problems. Nothing was saved.",
+                             errors[:MAX_ERRORS], len(crashes))
     if not crashes:
         raise ImportRejected("The file has no rows.")
+    skipped = {"skipped": len(errors)} if errors else {}
     if dry_run:
-        return {"dry_run": True, "valid_rows": len(crashes)}
-    return store(db, authority, crashes)
+        return {"dry_run": True, "valid_rows": len(crashes), **skipped}
+    return {**store(db, authority, crashes), **skipped}
 
 
 def reassign_sites(db: Session, authority: Authority) -> None:
     """After a site is added, give every crash its nearest site again."""
-    sites = list(db.scalars(select(Site).where(Site.authority_id == authority.id)))
+    nearest_site = site_finder(db, authority)
     for crash in db.scalars(select(Crash).where(Crash.authority_id == authority.id)):
-        crash.site_id = nearest_site(sites, crash.lat, crash.lon)
+        crash.site_id = nearest_site(crash.lat, crash.lon)
     db.flush()
