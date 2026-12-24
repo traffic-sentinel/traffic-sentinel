@@ -1,0 +1,14 @@
+# Not deployed. Check the plan's price and the region against docs/PRIVACY.md first.
+services:
+  - type: web
+    name: traffic-sentinel
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    autoDeploy: false
+    envVars:
+      - {key: TS_ENVIRONMENT, value: production}
+      - {key: TS_TRUSTED_PROXIES, value: "1"}
+      - {key: TS_DATABASE_URL, sync: false}
+      - {key: TS_CORS_ORIGINS, sync: false}
+      - {key: TS_USSD_TOKEN, sync: false}

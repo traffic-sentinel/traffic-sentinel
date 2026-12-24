@@ -1,0 +1,9 @@
+.git
+.github
+.claude
+.env*
+archive
+tests
+**/__pycache__
+*.db*
+site

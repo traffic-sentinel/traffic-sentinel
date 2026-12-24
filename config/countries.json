@@ -1,0 +1,260 @@
+{
+  "UG": {
+    "name": "Uganda",
+    "iso3": "UGA",
+    "gdelt": "UG",
+    "currency": "UGX",
+    "languages": [
+      "en"
+    ],
+    "status": "lead",
+    "areas": [
+      {
+        "slug": "kampala",
+        "name": "Kampala",
+        "lat": 0.3163,
+        "lon": 32.5822,
+        "timezone": "Africa/Kampala"
+      },
+      {
+        "slug": "mbarara",
+        "name": "Mbarara",
+        "lat": -0.6047,
+        "lon": 30.6485,
+        "timezone": "Africa/Kampala"
+      },
+      {
+        "slug": "jinja",
+        "name": "Jinja",
+        "lat": 0.439,
+        "lon": 33.2032,
+        "timezone": "Africa/Kampala"
+      },
+      {
+        "slug": "gulu",
+        "name": "Gulu",
+        "lat": 2.7746,
+        "lon": 32.299,
+        "timezone": "Africa/Kampala"
+      },
+      {
+        "slug": "mbale",
+        "name": "Mbale",
+        "lat": 1.0821,
+        "lon": 34.175,
+        "timezone": "Africa/Kampala"
+      },
+      {
+        "slug": "entebbe",
+        "name": "Entebbe",
+        "lat": 0.0562,
+        "lon": 32.4795,
+        "timezone": "Africa/Kampala"
+      },
+      {
+        "slug": "fort-portal",
+        "name": "Fort Portal",
+        "lat": 0.6617,
+        "lon": 30.2748,
+        "timezone": "Africa/Kampala"
+      },
+      {
+        "slug": "masaka",
+        "name": "Masaka",
+        "lat": -0.3338,
+        "lon": 31.7341,
+        "timezone": "Africa/Kampala"
+      }
+    ]
+  },
+  "KE": {
+    "name": "Kenya",
+    "iso3": "KEN",
+    "gdelt": "KE",
+    "currency": "KES",
+    "languages": [
+      "en",
+      "sw"
+    ],
+    "status": "live-data",
+    "areas": [
+      {
+        "slug": "nairobi",
+        "name": "Nairobi",
+        "lat": -1.2833,
+        "lon": 36.8167,
+        "timezone": "Africa/Nairobi"
+      },
+      {
+        "slug": "mombasa",
+        "name": "Mombasa",
+        "lat": -4.0547,
+        "lon": 39.6636,
+        "timezone": "Africa/Nairobi"
+      },
+      {
+        "slug": "kisumu",
+        "name": "Kisumu",
+        "lat": -0.1022,
+        "lon": 34.7617,
+        "timezone": "Africa/Nairobi"
+      },
+      {
+        "slug": "nakuru",
+        "name": "Nakuru",
+        "lat": -0.3072,
+        "lon": 36.0722,
+        "timezone": "Africa/Nairobi"
+      }
+    ]
+  },
+  "TZ": {
+    "name": "Tanzania",
+    "iso3": "TZA",
+    "gdelt": "TZ",
+    "currency": "TZS",
+    "languages": [
+      "sw",
+      "en"
+    ],
+    "status": "live-data",
+    "areas": [
+      {
+        "slug": "dar-es-salaam",
+        "name": "Dar es Salaam",
+        "lat": -6.8235,
+        "lon": 39.2695,
+        "timezone": "Africa/Dar_es_Salaam"
+      },
+      {
+        "slug": "dodoma",
+        "name": "Dodoma",
+        "lat": -6.1722,
+        "lon": 35.7395,
+        "timezone": "Africa/Dar_es_Salaam"
+      },
+      {
+        "slug": "mwanza",
+        "name": "Mwanza",
+        "lat": -2.5167,
+        "lon": 32.9,
+        "timezone": "Africa/Dar_es_Salaam"
+      },
+      {
+        "slug": "arusha",
+        "name": "Arusha",
+        "lat": -3.3667,
+        "lon": 36.6833,
+        "timezone": "Africa/Dar_es_Salaam"
+      }
+    ]
+  },
+  "RW": {
+    "name": "Rwanda",
+    "iso3": "RWA",
+    "gdelt": "RW",
+    "currency": "RWF",
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "status": "live-data",
+    "areas": [
+      {
+        "slug": "kigali",
+        "name": "Kigali",
+        "lat": -1.95,
+        "lon": 30.0588,
+        "timezone": "Africa/Kigali"
+      },
+      {
+        "slug": "huye",
+        "name": "Huye (Butare)",
+        "lat": -2.5967,
+        "lon": 29.7394,
+        "timezone": "Africa/Kigali"
+      },
+      {
+        "slug": "musanze",
+        "name": "Musanze",
+        "lat": -1.4998,
+        "lon": 29.635,
+        "timezone": "Africa/Kigali"
+      }
+    ]
+  },
+  "ET": {
+    "name": "Ethiopia",
+    "iso3": "ETH",
+    "gdelt": "ET",
+    "currency": "ETB",
+    "languages": [
+      "en"
+    ],
+    "status": "live-data",
+    "areas": [
+      {
+        "slug": "addis-ababa",
+        "name": "Addis Ababa",
+        "lat": 9.025,
+        "lon": 38.7469,
+        "timezone": "Africa/Addis_Ababa"
+      },
+      {
+        "slug": "dire-dawa",
+        "name": "Dire Dawa",
+        "lat": 9.5931,
+        "lon": 41.8661,
+        "timezone": "Africa/Addis_Ababa"
+      },
+      {
+        "slug": "hawassa",
+        "name": "Hawassa",
+        "lat": 7.0621,
+        "lon": 38.4763,
+        "timezone": "Africa/Addis_Ababa"
+      }
+    ]
+  },
+  "CD": {
+    "name": "DR Congo",
+    "iso3": "COD",
+    "gdelt": "CG",
+    "currency": "CDF",
+    "languages": [
+      "fr",
+      "sw"
+    ],
+    "status": "live-data",
+    "areas": [
+      {
+        "slug": "kinshasa",
+        "name": "Kinshasa",
+        "lat": -4.3276,
+        "lon": 15.3136,
+        "timezone": "Africa/Kinshasa"
+      },
+      {
+        "slug": "lubumbashi",
+        "name": "Lubumbashi",
+        "lat": -11.6609,
+        "lon": 27.4794,
+        "timezone": "Africa/Lubumbashi"
+      },
+      {
+        "slug": "goma",
+        "name": "Goma",
+        "lat": -1.6741,
+        "lon": 29.2284,
+        "timezone": "Africa/Lubumbashi"
+      },
+      {
+        "slug": "bukavu",
+        "name": "Bukavu",
+        "lat": -2.4908,
+        "lon": 28.8428,
+        "timezone": "Africa/Lubumbashi"
+      }
+    ]
+  }
+}

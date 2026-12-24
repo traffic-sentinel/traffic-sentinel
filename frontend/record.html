@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Record a crash</title><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"></head><body>
+<header class="sign band" style="padding-block:18px"><div class="in"><a class="brand" href="console.html">Traffic Sentinel</a></div></header>
+<main class="band"><div class="in two"><section><h1>Record a crash</h1>
+<p>Works without a connection. Crashes stay on this device until you send them. Do not write names, phone numbers or number plates anywhere.</p>
+<form id="crash">
+<label>When <input type="datetime-local" id="when" required></label>
+<div class="row"><label>Latitude <input id="lat" type="number" step="any" min="-90" max="90" required></label><label>Longitude <input id="lon" type="number" step="any" min="-180" max="180" required></label></div>
+<button type="button" id="here">Use my location</button><small id="accuracy" role="status"></small>
+<div class="row"><label>Killed <input id="deaths" type="number" min="0" max="500" value="0" required></label><label>Seriously injured <input id="serious" type="number" min="0" max="500" value="0" required></label><label>Slightly injured <input id="slight" type="number" min="0" max="500" value="0" required></label></div>
+<fieldset><legend>Who was involved?</legend><div class="chips" id="users"></div></fieldset>
+<button class="go">Save on this device</button></form><p id="saved" role="status"></p></section>
+<section><h2 id="waiting"></h2><ul class="news" id="queue"></ul>
+<form id="send"><label>Council <input id="slug" required autocomplete="organization" placeholder="kampala"></label><label>API key <input id="key" type="password" required autocomplete="off"></label><button class="go">Send to the council</button></form><p id="result" role="alert"></p></section></div></main>
+<script type="module" src="record.js"></script></body></html>

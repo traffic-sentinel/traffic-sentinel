@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: traffic_sentinel
+      POSTGRES_USER: ts
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ts -d traffic_sentinel"]
+      interval: 5s
+      retries: 10
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      TS_DATABASE_URL: postgresql://ts:${POSTGRES_PASSWORD}@db/traffic_sentinel
+      TS_ENVIRONMENT: ${TS_ENVIRONMENT:-development}
+      TS_CORS_ORIGINS: ${TS_CORS_ORIGINS:-http://localhost:8000}
+      TS_USSD_TOKEN: ${TS_USSD_TOKEN:-}
+    depends_on:
+      db: {condition: service_healthy}
+volumes:
+  db:

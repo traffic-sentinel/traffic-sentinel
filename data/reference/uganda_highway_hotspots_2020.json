@@ -1,0 +1,1880 @@
+{
+ "title": "Accident hotspots on Ugandan highways, June 2020",
+ "source": "Rapid Assessment for Road Accidents and Safety: Uganda Red Cross Society, Ministry of Health and Uganda Police",
+ "link": "https://data.humdata.org/dataset/rapid-assessment-for-road-accidents-and-safety",
+ "note": "What people living nearby told surveyors in June 2020. Not crash counts, and not current. Help times are the survey's answer bands, not measurements.",
+ "places": [
+  {
+   "lat": 0.525,
+   "lon": 33.967,
+   "highway": "Bugiri - Tororo",
+   "district": "Busia",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 0.53,
+   "lon": 33.863,
+   "highway": "Bugiri - Tororo",
+   "district": "Bugiri",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.53,
+   "lon": 33.864,
+   "highway": "Bugiri - Tororo",
+   "district": "Bugiri",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.548,
+   "lon": 34.018,
+   "highway": "Bugiri - Tororo",
+   "district": "Busia",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.561,
+   "lon": 34.028,
+   "highway": "Bugiri - Tororo",
+   "district": "Busia",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.563,
+   "lon": 33.756,
+   "highway": "Bugiri - Tororo",
+   "district": "Bugiri",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 0.568,
+   "lon": 33.751,
+   "highway": "Bugiri - Tororo",
+   "district": "Bugiri",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 0.576,
+   "lon": 34.042,
+   "highway": "Bugiri - Tororo",
+   "district": "Busia",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.576,
+   "lon": 34.042,
+   "highway": "Bugiri - Tororo",
+   "district": "Busia",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 0.625,
+   "lon": 34.098,
+   "highway": "Bugiri - Tororo",
+   "district": "Tororo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 0.659,
+   "lon": 34.154,
+   "highway": "Bugiri - Tororo",
+   "district": "Tororo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.659,
+   "lon": 34.154,
+   "highway": "Bugiri - Tororo",
+   "district": "Tororo",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.66,
+   "lon": 34.173,
+   "highway": "Bugiri - Tororo",
+   "district": "Tororo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.664,
+   "lon": 34.18,
+   "highway": "Bugiri - Tororo",
+   "district": "Tororo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 0.664,
+   "lon": 34.18,
+   "highway": "Bugiri - Tororo",
+   "district": "Tororo",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.667,
+   "lon": 34.191,
+   "highway": "Bugiri - Tororo",
+   "district": "Tororo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.203,
+   "lon": 30.112,
+   "highway": "Fort Portal - Kasese",
+   "district": "Kasese",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.254,
+   "lon": 30.117,
+   "highway": "Fort Portal - Kasese",
+   "district": "Kasese",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 0.261,
+   "lon": 30.123,
+   "highway": "Fort Portal - Kasese",
+   "district": "Kasese",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 0.262,
+   "lon": 30.122,
+   "highway": "Fort Portal - Kasese",
+   "district": "Kasese",
+   "crash_frequency": "annually",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 0.355,
+   "lon": 30.201,
+   "highway": "Fort Portal - Kasese",
+   "district": "Kasese",
+   "crash_frequency": "daily",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 0.38,
+   "lon": 30.216,
+   "highway": "Fort Portal - Kasese",
+   "district": "Kabarole",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 0.383,
+   "lon": 30.216,
+   "highway": "Fort Portal - Kasese",
+   "district": "Kabarole",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.425,
+   "lon": 30.21,
+   "highway": "Fort Portal - Kasese",
+   "district": "Kabarole",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 0.432,
+   "lon": 30.202,
+   "highway": "Fort Portal - Kasese",
+   "district": "Kabarole",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.451,
+   "lon": 30.198,
+   "highway": "Fort Portal - Kasese",
+   "district": "Kabarole",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.485,
+   "lon": 30.19,
+   "highway": "Fort Portal - Kasese",
+   "district": "Kabarole",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 0.529,
+   "lon": 30.171,
+   "highway": "Fort Portal - Kasese",
+   "district": "Kabarole",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 0.559,
+   "lon": 30.177,
+   "highway": "Fort Portal - Kasese",
+   "district": "Kabarole",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.583,
+   "lon": 30.204,
+   "highway": "Fort Portal - Kasese",
+   "district": "Kabarole",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.622,
+   "lon": 30.224,
+   "highway": "Fort Portal - Kasese",
+   "district": "Kabarole",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 0.623,
+   "lon": 30.256,
+   "highway": "Fort Portal - Kasese",
+   "district": "Kabarole",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 0.639,
+   "lon": 30.233,
+   "highway": "Fort Portal - Kasese",
+   "district": "Kabarole",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.711,
+   "lon": 30.688,
+   "highway": "Hoima - Kyenjojo",
+   "district": "Kyenjojo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.918,
+   "lon": 30.763,
+   "highway": "Hoima - Kyenjojo",
+   "district": "Kibaale",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 1.006,
+   "lon": 30.885,
+   "highway": "Hoima - Kyenjojo",
+   "district": "Kibaale",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.052,
+   "lon": 30.92,
+   "highway": "Hoima - Kyenjojo",
+   "district": "Kibaale",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.298,
+   "lon": 31.145,
+   "highway": "Hoima - Kyenjojo",
+   "district": "Hoima",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.298,
+   "lon": 31.145,
+   "highway": "Hoima - Kyenjojo",
+   "district": "Hoima",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.299,
+   "lon": 31.146,
+   "highway": "Hoima - Kyenjojo",
+   "district": "Hoima",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.347,
+   "lon": 31.312,
+   "highway": "Hoima - Kyenjojo",
+   "district": "Hoima",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 1.356,
+   "lon": 31.321,
+   "highway": "Hoima - Kyenjojo",
+   "district": "Hoima",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.366,
+   "lon": 31.271,
+   "highway": "Hoima - Kyenjojo",
+   "district": "Hoima",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.373,
+   "lon": 31.327,
+   "highway": "Hoima - Kyenjojo",
+   "district": "Hoima",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.392,
+   "lon": 31.332,
+   "highway": "Hoima - Kyenjojo",
+   "district": "Hoima",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.598,
+   "lon": 30.61,
+   "highway": "Ishaka - Mbarara",
+   "district": "Mbarara",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.59,
+   "lon": 30.584,
+   "highway": "Ishaka - Mbarara",
+   "district": "Mbarara",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.586,
+   "lon": 30.474,
+   "highway": "Ishaka - Mbarara",
+   "district": "Mbarara",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.579,
+   "lon": 30.407,
+   "highway": "Ishaka - Mbarara",
+   "district": "Sheema",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": -0.579,
+   "lon": 30.421,
+   "highway": "Ishaka - Mbarara",
+   "district": "Sheema",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -0.56,
+   "lon": 30.317,
+   "highway": "Ishaka - Mbarara",
+   "district": "Sheema",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -0.552,
+   "lon": 30.271,
+   "highway": "Ishaka - Mbarara",
+   "district": "Bushenyi",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": -0.541,
+   "lon": 30.151,
+   "highway": "Ishaka - Mbarara",
+   "district": "Bushenyi",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.593,
+   "lon": 33.199,
+   "highway": "Jinja - Kamuli",
+   "district": "Jinja",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.716,
+   "lon": 33.157,
+   "highway": "Jinja - Kamuli",
+   "district": "Kamuli",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.716,
+   "lon": 33.157,
+   "highway": "Jinja - Kamuli",
+   "district": "Kamuli",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 0.852,
+   "lon": 33.128,
+   "highway": "Jinja - Kamuli",
+   "district": "Kamuli",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.945,
+   "lon": 33.123,
+   "highway": "Jinja - Kamuli",
+   "district": "Kamuli",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 2.489,
+   "lon": 31.932,
+   "highway": "Kamdini - Nwoya - Pakwach",
+   "district": "Nwoya",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 2.536,
+   "lon": 31.837,
+   "highway": "Kamdini - Nwoya - Pakwach",
+   "district": "Nwoya",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 2.565,
+   "lon": 31.645,
+   "highway": "Kamdini - Nwoya - Pakwach",
+   "district": "Nwoya",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 2.58,
+   "lon": 31.772,
+   "highway": "Kamdini - Nwoya - Pakwach",
+   "district": "Nwoya",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.114,
+   "lon": 32.529,
+   "highway": "Kampala - Entebbe",
+   "district": "Wakiso",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.316,
+   "lon": 32.512,
+   "highway": "Kampala - Fort Portal",
+   "district": "Wakiso",
+   "crash_frequency": "daily",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.321,
+   "lon": 32.445,
+   "highway": "Kampala - Fort Portal",
+   "district": "Wakiso",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 0.327,
+   "lon": 32.47,
+   "highway": "Kampala - Fort Portal",
+   "district": "Wakiso",
+   "crash_frequency": "annually",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.335,
+   "lon": 32.368,
+   "highway": "Kampala - Fort Portal",
+   "district": "Mpigi",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.359,
+   "lon": 32.29,
+   "highway": "Kampala - Fort Portal",
+   "district": "Mpigi",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.379,
+   "lon": 32.165,
+   "highway": "Kampala - Fort Portal",
+   "district": "Mityana",
+   "crash_frequency": "daily",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 0.381,
+   "lon": 32.198,
+   "highway": "Kampala - Fort Portal",
+   "district": "Mityana",
+   "crash_frequency": "annually",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 0.405,
+   "lon": 32.044,
+   "highway": "Kampala - Fort Portal",
+   "district": "Mityana",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.416,
+   "lon": 31.99,
+   "highway": "Kampala - Fort Portal",
+   "district": "Mityana",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.437,
+   "lon": 31.91,
+   "highway": "Kampala - Fort Portal",
+   "district": "Mubende",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 0.437,
+   "lon": 31.91,
+   "highway": "Kampala - Fort Portal",
+   "district": "Mubende",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 0.483,
+   "lon": 31.054,
+   "highway": "Kampala - Fort Portal",
+   "district": "Kyegegwa",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.485,
+   "lon": 31.229,
+   "highway": "Kampala - Fort Portal",
+   "district": "Mubende",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.493,
+   "lon": 31.15,
+   "highway": "Kampala - Fort Portal",
+   "district": "Mubende",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.497,
+   "lon": 31.509,
+   "highway": "Kampala - Fort Portal",
+   "district": "Mubende",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 0.527,
+   "lon": 30.953,
+   "highway": "Kampala - Fort Portal",
+   "district": "Kyegegwa",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 0.532,
+   "lon": 30.935,
+   "highway": "Kampala - Fort Portal",
+   "district": "Kyegegwa",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.547,
+   "lon": 30.904,
+   "highway": "Kampala - Fort Portal",
+   "district": "Kyegegwa",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.555,
+   "lon": 30.855,
+   "highway": "Kampala - Fort Portal",
+   "district": "Kyenjojo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.562,
+   "lon": 30.777,
+   "highway": "Kampala - Fort Portal",
+   "district": "Kyenjojo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 0.588,
+   "lon": 30.732,
+   "highway": "Kampala - Fort Portal",
+   "district": "Kyenjojo",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.606,
+   "lon": 30.661,
+   "highway": "Kampala - Fort Portal",
+   "district": "Kyenjojo",
+   "crash_frequency": "annually",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.606,
+   "lon": 30.662,
+   "highway": "Kampala - Fort Portal",
+   "district": "Kyenjojo",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.614,
+   "lon": 30.64,
+   "highway": "Kampala - Fort Portal",
+   "district": "Kyenjojo",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.645,
+   "lon": 30.58,
+   "highway": "Kampala - Fort Portal",
+   "district": "Kyenjojo",
+   "crash_frequency": "annually",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.657,
+   "lon": 30.278,
+   "highway": "Kampala - Fort Portal",
+   "district": "Kabarole",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 0.665,
+   "lon": 30.503,
+   "highway": "Kampala - Fort Portal",
+   "district": "Kyenjojo",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.67,
+   "lon": 30.438,
+   "highway": "Kampala - Fort Portal",
+   "district": "Kyenjojo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 0.372,
+   "lon": 32.92,
+   "highway": "Kampala - Jinja - Iganga - Bugiri",
+   "district": "Buikwe",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.396,
+   "lon": 33.01,
+   "highway": "Kampala - Jinja - Iganga - Bugiri",
+   "district": "Buikwe",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 0.408,
+   "lon": 33.123,
+   "highway": "Kampala - Jinja - Iganga - Bugiri",
+   "district": "Buikwe",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 0.408,
+   "lon": 33.123,
+   "highway": "Kampala - Jinja - Iganga - Bugiri",
+   "district": "Buikwe",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.411,
+   "lon": 33.055,
+   "highway": "Kampala - Jinja - Iganga - Bugiri",
+   "district": "Buikwe",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 0.44,
+   "lon": 33.178,
+   "highway": "Kampala - Jinja - Iganga - Bugiri",
+   "district": "Buikwe",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 0.455,
+   "lon": 33.219,
+   "highway": "Kampala - Jinja - Iganga - Bugiri",
+   "district": "Jinja",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 0.498,
+   "lon": 33.307,
+   "highway": "Kampala - Jinja - Iganga - Bugiri",
+   "district": "Jinja",
+   "crash_frequency": "daily",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.52,
+   "lon": 33.348,
+   "highway": "Kampala - Jinja - Iganga - Bugiri",
+   "district": "Mayuge",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 0.563,
+   "lon": 33.412,
+   "highway": "Kampala - Jinja - Iganga - Bugiri",
+   "district": "Luuka",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.606,
+   "lon": 33.465,
+   "highway": "Kampala - Jinja - Iganga - Bugiri",
+   "district": "Iganga",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.626,
+   "lon": 33.599,
+   "highway": "Kampala - Jinja - Iganga - Bugiri",
+   "district": "Iganga",
+   "crash_frequency": "annually",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 0.628,
+   "lon": 33.518,
+   "highway": "Kampala - Jinja - Iganga - Bugiri",
+   "district": "Iganga",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 0.558,
+   "lon": 32.221,
+   "highway": "Kampala - Kiboga - Hoima",
+   "district": "Wakiso",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.715,
+   "lon": 31.994,
+   "highway": "Kampala - Kiboga - Hoima",
+   "district": "Kiboga",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.885,
+   "lon": 31.835,
+   "highway": "Kampala - Kiboga - Hoima",
+   "district": "Kiboga",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 0.885,
+   "lon": 31.835,
+   "highway": "Kampala - Kiboga - Hoima",
+   "district": "Kiboga",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 1.222,
+   "lon": 31.549,
+   "highway": "Kampala - Kiboga - Hoima",
+   "district": "Kyankwanzi",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.341,
+   "lon": 31.417,
+   "highway": "Kampala - Kiboga - Hoima",
+   "district": "Hoima",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.341,
+   "lon": 31.417,
+   "highway": "Kampala - Kiboga - Hoima",
+   "district": "Hoima",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 1.429,
+   "lon": 31.355,
+   "highway": "Kampala - Kiboga - Hoima",
+   "district": "Hoima",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": -0.307,
+   "lon": 31.765,
+   "highway": "Kampala - Masaka",
+   "district": "Masaka",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -0.142,
+   "lon": 31.882,
+   "highway": "Kampala - Masaka",
+   "district": "Kalungu",
+   "crash_frequency": "annually",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": -0.012,
+   "lon": 32.032,
+   "highway": "Kampala - Masaka",
+   "district": "Mpigi",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.0,
+   "lon": 32.04,
+   "highway": "Kampala - Masaka",
+   "district": "Mpigi",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.059,
+   "lon": 32.099,
+   "highway": "Kampala - Masaka",
+   "district": "Mpigi",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.244,
+   "lon": 32.38,
+   "highway": "Kampala - Masaka",
+   "district": "Mpigi",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 0.259,
+   "lon": 32.411,
+   "highway": "Kampala - Masaka",
+   "district": "Mpigi",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.284,
+   "lon": 32.454,
+   "highway": "Kampala - Masaka",
+   "district": "Wakiso",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.292,
+   "lon": 32.5,
+   "highway": "Kampala - Masaka",
+   "district": "Wakiso",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.536,
+   "lon": 32.531,
+   "highway": "Kampala - Nakasongola - Gulu",
+   "district": "Wakiso",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.572,
+   "lon": 32.531,
+   "highway": "Kampala - Nakasongola - Gulu",
+   "district": "Luwero",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.617,
+   "lon": 32.533,
+   "highway": "Kampala - Nakasongola - Gulu",
+   "district": "Luwero",
+   "crash_frequency": "daily",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.933,
+   "lon": 32.471,
+   "highway": "Kampala - Nakasongola - Gulu",
+   "district": "Luwero",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.051,
+   "lon": 32.467,
+   "highway": "Kampala - Nakasongola - Gulu",
+   "district": "Nakasongola",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 1.401,
+   "lon": 32.306,
+   "highway": "Kampala - Nakasongola - Gulu",
+   "district": "Nakasongola",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.408,
+   "lon": 32.267,
+   "highway": "Kampala - Nakasongola - Gulu",
+   "district": "Nakasongola",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 1.498,
+   "lon": 32.129,
+   "highway": "Kampala - Nakasongola - Gulu",
+   "district": "Nakasongola",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 1.506,
+   "lon": 32.1,
+   "highway": "Kampala - Nakasongola - Gulu",
+   "district": "Nakasongola",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 1.545,
+   "lon": 32.042,
+   "highway": "Kampala - Nakasongola - Gulu",
+   "district": "Masindi",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 1.617,
+   "lon": 32.032,
+   "highway": "Kampala - Nakasongola - Gulu",
+   "district": "Masindi",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.628,
+   "lon": 32.032,
+   "highway": "Kampala - Nakasongola - Gulu",
+   "district": "Kiryandongo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 1.806,
+   "lon": 32.01,
+   "highway": "Kampala - Nakasongola - Gulu",
+   "district": "Kiryandongo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 1.81,
+   "lon": 32.012,
+   "highway": "Kampala - Nakasongola - Gulu",
+   "district": "Kiryandongo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 2.095,
+   "lon": 32.197,
+   "highway": "Kampala - Nakasongola - Gulu",
+   "district": "Kiryandongo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 2.255,
+   "lon": 32.243,
+   "highway": "Kampala - Nakasongola - Gulu",
+   "district": "Nwoya",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.335,
+   "lon": 30.096,
+   "highway": "Kasese - Ishaka",
+   "district": "Rubirizi",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.214,
+   "lon": 30.103,
+   "highway": "Kasese - Ishaka",
+   "district": "Rubirizi",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 0.089,
+   "lon": 30.044,
+   "highway": "Kasese - Ishaka",
+   "district": "Kasese",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.99,
+   "lon": 31.421,
+   "highway": "Masaka - Mutukula",
+   "district": "Rakai",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -0.976,
+   "lon": 31.418,
+   "highway": "Masaka - Mutukula",
+   "district": "Rakai",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.901,
+   "lon": 31.44,
+   "highway": "Masaka - Mutukula",
+   "district": "Rakai",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": -0.635,
+   "lon": 31.541,
+   "highway": "Masaka - Mutukula",
+   "district": "Rakai",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -0.527,
+   "lon": 31.626,
+   "highway": "Masaka - Mutukula",
+   "district": "Rakai",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -0.436,
+   "lon": 31.662,
+   "highway": "Masaka - Mutukula",
+   "district": "Masaka",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.379,
+   "lon": 31.706,
+   "highway": "Masaka - Mutukula",
+   "district": "Masaka",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.133,
+   "lon": 34.175,
+   "highway": "Mbale - Kapchorwa",
+   "district": "Mbale",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 1.148,
+   "lon": 34.199,
+   "highway": "Mbale - Kapchorwa",
+   "district": "Mbale",
+   "crash_frequency": "annually",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.176,
+   "lon": 34.194,
+   "highway": "Mbale - Kapchorwa",
+   "district": "Sironko",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.221,
+   "lon": 34.233,
+   "highway": "Mbale - Kapchorwa",
+   "district": "Sironko",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 1.248,
+   "lon": 34.272,
+   "highway": "Mbale - Kapchorwa",
+   "district": "Sironko",
+   "crash_frequency": "annually",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.336,
+   "lon": 34.298,
+   "highway": "Mbale - Kapchorwa",
+   "district": "Bulambuli",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 1.336,
+   "lon": 34.298,
+   "highway": "Mbale - Kapchorwa",
+   "district": "Bulambuli",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 1.338,
+   "lon": 34.321,
+   "highway": "Mbale - Kapchorwa",
+   "district": "Kapchorwa",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 1.338,
+   "lon": 34.382,
+   "highway": "Mbale - Kapchorwa",
+   "district": "Kapchorwa",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 1.339,
+   "lon": 34.361,
+   "highway": "Mbale - Kapchorwa",
+   "district": "Kapchorwa",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.394,
+   "lon": 34.441,
+   "highway": "Mbale - Kapchorwa",
+   "district": "Kapchorwa",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 1.405,
+   "lon": 34.44,
+   "highway": "Mbale - Kapchorwa",
+   "district": "Kapchorwa",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 1.142,
+   "lon": 34.165,
+   "highway": "Mbale - Kumi - Soroti",
+   "district": "Mbale",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 1.143,
+   "lon": 34.165,
+   "highway": "Mbale - Kumi - Soroti",
+   "district": "Mbale",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 1.204,
+   "lon": 34.128,
+   "highway": "Mbale - Kumi - Soroti",
+   "district": "Bukedea",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 1.291,
+   "lon": 34.077,
+   "highway": "Mbale - Kumi - Soroti",
+   "district": "Bukedea",
+   "crash_frequency": "annually",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 1.35,
+   "lon": 34.042,
+   "highway": "Mbale - Kumi - Soroti",
+   "district": "Bukedea",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 1.35,
+   "lon": 34.042,
+   "highway": "Mbale - Kumi - Soroti",
+   "district": "Bukedea",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 1.467,
+   "lon": 33.952,
+   "highway": "Mbale - Kumi - Soroti",
+   "district": "Kumi",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.542,
+   "lon": 33.892,
+   "highway": "Mbale - Kumi - Soroti",
+   "district": "Kumi",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 1.542,
+   "lon": 33.892,
+   "highway": "Mbale - Kumi - Soroti",
+   "district": "Kumi",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.57,
+   "lon": 33.859,
+   "highway": "Mbale - Kumi - Soroti",
+   "district": "Ngora",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 1.666,
+   "lon": 33.729,
+   "highway": "Mbale - Kumi - Soroti",
+   "district": "Soroti",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 1.716,
+   "lon": 33.614,
+   "highway": "Mbale - Kumi - Soroti",
+   "district": "Soroti",
+   "crash_frequency": "daily",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.775,
+   "lon": 33.626,
+   "highway": "Mbale - Tirinyi - Iganga",
+   "district": "Iganga",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.775,
+   "lon": 33.626,
+   "highway": "Mbale - Tirinyi - Iganga",
+   "district": "Iganga",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.97,
+   "lon": 33.739,
+   "highway": "Mbale - Tirinyi - Iganga",
+   "district": "Kibuku",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 1.016,
+   "lon": 33.949,
+   "highway": "Mbale - Tirinyi - Iganga",
+   "district": "Budaka",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 1.017,
+   "lon": 33.88,
+   "highway": "Mbale - Tirinyi - Iganga",
+   "district": "Kibuku",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 1.021,
+   "lon": 33.963,
+   "highway": "Mbale - Tirinyi - Iganga",
+   "district": "Budaka",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 1.075,
+   "lon": 34.096,
+   "highway": "Mbale - Tirinyi - Iganga",
+   "district": "Budaka",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": -1.268,
+   "lon": 29.994,
+   "highway": "Mbarara - Kabale",
+   "district": "Kabale",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -1.259,
+   "lon": 29.994,
+   "highway": "Mbarara - Kabale",
+   "district": "Kabale",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -1.214,
+   "lon": 30.122,
+   "highway": "Mbarara - Kabale",
+   "district": "Kabale",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -1.172,
+   "lon": 30.124,
+   "highway": "Mbarara - Kabale",
+   "district": "Kabale",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -1.171,
+   "lon": 30.125,
+   "highway": "Mbarara - Kabale",
+   "district": "Kabale",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": -1.119,
+   "lon": 30.178,
+   "highway": "Mbarara - Kabale",
+   "district": "Ntungamo",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -1.018,
+   "lon": 30.188,
+   "highway": "Mbarara - Kabale",
+   "district": "Ntungamo",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -0.818,
+   "lon": 30.16,
+   "highway": "Mbarara - Kabale",
+   "district": "Ntungamo",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": -0.788,
+   "lon": 30.278,
+   "highway": "Mbarara - Kabale",
+   "district": "Ntungamo",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": -0.634,
+   "lon": 30.619,
+   "highway": "Mbarara - Kabale",
+   "district": "Mbarara",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -0.62,
+   "lon": 30.643,
+   "highway": "Mbarara - Kabale",
+   "district": "Mbarara",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.617,
+   "lon": 30.649,
+   "highway": "Mbarara - Kabale",
+   "district": "Mbarara",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -0.596,
+   "lon": 30.665,
+   "highway": "Mbarara - Masaka",
+   "district": "Mbarara",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -0.594,
+   "lon": 30.666,
+   "highway": "Mbarara - Masaka",
+   "district": "Mbarara",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.526,
+   "lon": 30.729,
+   "highway": "Mbarara - Masaka",
+   "district": "Mbarara",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": -0.499,
+   "lon": 30.905,
+   "highway": "Mbarara - Masaka",
+   "district": "Kiruhura",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.496,
+   "lon": 30.909,
+   "highway": "Mbarara - Masaka",
+   "district": "Kiruhura",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -0.489,
+   "lon": 30.858,
+   "highway": "Mbarara - Masaka",
+   "district": "Kiruhura",
+   "crash_frequency": "daily",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.464,
+   "lon": 31.037,
+   "highway": "Mbarara - Masaka",
+   "district": "Kiruhura",
+   "crash_frequency": "daily",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.405,
+   "lon": 31.154,
+   "highway": "Mbarara - Masaka",
+   "district": "Lyantonde",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.397,
+   "lon": 31.408,
+   "highway": "Mbarara - Masaka",
+   "district": "Lwengo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -0.375,
+   "lon": 31.276,
+   "highway": "Mbarara - Masaka",
+   "district": "Lwengo",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.373,
+   "lon": 31.255,
+   "highway": "Mbarara - Masaka",
+   "district": "Lwengo",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -0.355,
+   "lon": 31.567,
+   "highway": "Mbarara - Masaka",
+   "district": "Lwengo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -0.354,
+   "lon": 31.576,
+   "highway": "Mbarara - Masaka",
+   "district": "Lwengo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.34,
+   "lon": 31.676,
+   "highway": "Mbarara - Masaka",
+   "district": "Lwengo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": -0.339,
+   "lon": 31.676,
+   "highway": "Mbarara - Masaka",
+   "district": "Lwengo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": -0.339,
+   "lon": 31.708,
+   "highway": "Mbarara - Masaka",
+   "district": "Masaka",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": -0.329,
+   "lon": 31.735,
+   "highway": "Mbarara - Masaka",
+   "district": "Masaka",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 0.417,
+   "lon": 32.769,
+   "highway": "Mukono - Kayunga",
+   "district": "Mukono",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 0.469,
+   "lon": 32.751,
+   "highway": "Mukono - Kayunga",
+   "district": "Mukono",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.505,
+   "lon": 32.75,
+   "highway": "Mukono - Kayunga",
+   "district": "Mukono",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.542,
+   "lon": 32.792,
+   "highway": "Mukono - Kayunga",
+   "district": "Mukono",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.648,
+   "lon": 32.849,
+   "highway": "Mukono - Kayunga",
+   "district": "Mukono",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.687,
+   "lon": 32.912,
+   "highway": "Mukono - Kayunga",
+   "district": "Kayunga",
+   "crash_frequency": "annually",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.687,
+   "lon": 32.912,
+   "highway": "Mukono - Kayunga",
+   "district": "Kayunga",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 1.872,
+   "lon": 33.275,
+   "highway": "Soroti - Lira",
+   "district": "Kaberamaido",
+   "crash_frequency": "annually",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 1.896,
+   "lon": 33.462,
+   "highway": "Soroti - Lira",
+   "district": "Soroti",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 1.914,
+   "lon": 33.387,
+   "highway": "Soroti - Lira",
+   "district": "Kaberamaido",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 1.916,
+   "lon": 33.175,
+   "highway": "Soroti - Lira",
+   "district": "Dokolo",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 1.918,
+   "lon": 33.302,
+   "highway": "Soroti - Lira",
+   "district": "Kaberamaido",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 1.972,
+   "lon": 33.063,
+   "highway": "Soroti - Lira",
+   "district": "Dokolo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 5
+  },
+  {
+   "lat": 2.098,
+   "lon": 32.938,
+   "highway": "Soroti - Lira",
+   "district": "Lira",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 2.098,
+   "lon": 32.938,
+   "highway": "Soroti - Lira",
+   "district": "Lira",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 20
+  },
+  {
+   "lat": 2.175,
+   "lon": 32.914,
+   "highway": "Soroti - Lira",
+   "district": "Lira",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 2.176,
+   "lon": 32.914,
+   "highway": "Soroti - Lira",
+   "district": "Lira",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 2.231,
+   "lon": 32.894,
+   "highway": "Soroti - Lira",
+   "district": "Lira",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 2.249,
+   "lon": 32.901,
+   "highway": "Soroti - Lira",
+   "district": "Lira",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.688,
+   "lon": 34.18,
+   "highway": "Tororo - Mbale",
+   "district": "Tororo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 0.688,
+   "lon": 34.18,
+   "highway": "Tororo - Mbale",
+   "district": "Tororo",
+   "crash_frequency": "daily",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 0.744,
+   "lon": 34.184,
+   "highway": "Tororo - Mbale",
+   "district": "Tororo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 0.794,
+   "lon": 34.173,
+   "highway": "Tororo - Mbale",
+   "district": "Tororo",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.839,
+   "lon": 34.175,
+   "highway": "Tororo - Mbale",
+   "district": "Tororo",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 60
+  },
+  {
+   "lat": 0.939,
+   "lon": 34.158,
+   "highway": "Tororo - Mbale",
+   "district": "Mbale",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 10
+  },
+  {
+   "lat": 0.947,
+   "lon": 34.166,
+   "highway": "Tororo - Mbale",
+   "district": "Mbale",
+   "crash_frequency": "monthly",
+   "minutes_to_help": 30
+  },
+  {
+   "lat": 1.029,
+   "lon": 34.177,
+   "highway": "Tororo - Mbale",
+   "district": "Mbale",
+   "crash_frequency": "weekly",
+   "minutes_to_help": 60
+  }
+ ]
+}
