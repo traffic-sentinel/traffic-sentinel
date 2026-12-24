@@ -81,8 +81,12 @@ def run_one(sessions: sessionmaker, client: httpx.Client, source: Source, scope:
 
 def run_due(sessions: sessionmaker, *, only: list[str] | None = None, force: bool = False,
             client: httpx.Client | None = None, stop: threading.Event | None = None,
-            ) -> dict[str, list[int]]:
-    """Run everything that is due. Returns {source: [succeeded, failed]}."""
+            seconds: float | None = None) -> dict[str, list[int]]:
+    """Run everything that is due. Returns {source: [succeeded, failed]}.
+
+    With ``seconds``, nothing new starts after that time; the rest waits for the next run.
+    """
+    ends = None if seconds is None else time.monotonic() + seconds
     own = client is None
     client = client or httpx.Client(timeout=httpx.Timeout(30, connect=10), follow_redirects=True,
                                     transport=httpx.HTTPTransport(retries=2),  # slow links: try to connect 3 times
@@ -97,9 +101,15 @@ def run_due(sessions: sessionmaker, *, only: list[str] | None = None, force: boo
                 if not force and told_to_wait(db, source, now):
                     continue
                 due = [s for s in scopes(db, source) if force or is_due(db, source, s, now)]
+                # Longest waiting first, so a place that keeps failing cannot hold up the others.
+                tried = {s: run.finished_at for s in due if (run := last_run(db, source.name, s))}
+                due.sort(key=lambda s: (s in tried, tried.get(s, now)))
             for i, scope in enumerate(due):
                 if stop and stop.is_set():
                     return tally
+                if ends is not None and time.monotonic() >= ends:
+                    log.warning("%s: out of time, %d left for the next run", source.name, len(due) - i)
+                    break
                 if i:
                     with sessions() as db:
                         if told_to_wait(db, source, now + timedelta(seconds=1)) and not force:
@@ -175,10 +185,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Refresh the open-data sources")
     parser.add_argument("sources", nargs="*", choices=[*SOURCES, []], default=[])
     parser.add_argument("--force", action="store_true", help="ignore the refresh intervals")
+    parser.add_argument("--minutes", type=float, help="start nothing new after this long")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
-    tally = run_due(session_factory(), only=args.sources, force=args.force)
+    tally = run_due(session_factory(), only=args.sources, force=args.force,
+                    seconds=args.minutes * 60 if args.minutes else None)
     for name, (good, bad) in tally.items():
         print(f"{name}: {good} ok, {bad} failed")
     # Fail only if everything failed; single outages show up in /public/freshness.

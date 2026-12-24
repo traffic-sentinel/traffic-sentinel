@@ -275,10 +275,6 @@ WEATHER = {
 
 SOURCES: dict[str, Source] = {s.name: s for s in (
     WEATHER[get_settings().weather_source],
-    Source("roads", "OpenStreetMap road features", "authority", DAY, 7 * DAY,
-           "ODbL 1.0, © OpenStreetMap contributors", "https://www.openstreetmap.org/copyright",
-           sync_roads, pause=10,
-           note="Volunteer mapping: a missing crossing may exist but not be mapped."),
     Source("who", "WHO road traffic deaths", "all", DAY, 14 * DAY,
            "CC BY-NC-SA 3.0 IGO (confirm before commercial use)",
            "https://www.who.int/data/gho", sync_who,
@@ -288,6 +284,11 @@ SOURCES: dict[str, Source] = {s.name: s for s in (
     Source("news", "GDELT news index", "all", HOUR, 12 * HOUR,
            "Free with attribution", "https://www.gdeltproject.org/", sync_news,
            note="Media mentions, not a crash count. Headlines link to the publisher."),
+    # Last: it is the only slow one, and must not hold up the others.
+    Source("roads", "OpenStreetMap road features", "authority", DAY, 7 * DAY,
+           "ODbL 1.0, © OpenStreetMap contributors", "https://www.openstreetmap.org/copyright",
+           sync_roads, pause=10,
+           note="Volunteer mapping: a missing crossing may exist but not be mapped."),
 )}
 
 

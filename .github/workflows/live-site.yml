@@ -36,7 +36,8 @@ jobs:
           key: live-${{ github.run_id }}
           restore-keys: live-
       - run: python -m scripts.prepare_db
-      - run: python -m backend.app.sync.runner
+      # Stops well before the job limit, so a slow source never prevents publishing.
+      - run: python -m backend.app.sync.runner --minutes 25
         continue-on-error: true
       - run: python -m scripts.build_site site
       - run: python -c "import sqlite3; sqlite3.connect('live.db').execute('pragma wal_checkpoint(truncate)')"

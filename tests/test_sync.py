@@ -158,3 +158,24 @@ def test_static_site_has_live_data_and_no_staff_pages(sessions, tmp_path, monkey
     assert {"index.html", "app.js", "live.json", "vendor"} <= names
     assert not names & {"console.html", "console.js", "record.html", "record.js", "sw.js"}
     assert "console.html" not in (site / "index.html").read_text(encoding="utf-8")
+
+
+def test_a_slow_source_runs_last_and_stops_in_time(sessions, monkeypatch):
+    assert list(SOURCES)[-1] == "roads"
+    clock, asked = [0.0], []
+    monkeypatch.setattr(runner.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(runner.time, "sleep", lambda _s: None)
+
+    def slow(sessions, client, source, scope):
+        clock[0] += 150
+        asked.append(scope)
+        with sessions() as db, db.begin():
+            db.add(SyncRun(source=source.name, scope=scope, ok=False, error="ReadTimeout",
+                           finished_at=utcnow() - timedelta(hours=1)))
+        return False
+
+    monkeypatch.setattr(runner, "run_one", slow)
+    assert runner.run_due(sessions, only=["roads"], seconds=600) == {"roads": [0, 4]}
+    first = list(asked)
+    runner.run_due(sessions, only=["roads"], seconds=600)
+    assert len(asked) == 8 and not set(first) & set(asked[4:])  # the next run moves on to other cities
