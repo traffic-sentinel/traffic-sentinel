@@ -8,12 +8,19 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 from sqlalchemy.orm import sessionmaker
 
-from backend.app import database, security
+from backend.app import database, passwords, security
 from backend.app.database import Base, get_db
 from backend.app.main import create_app
 from backend.app.models import Authority
 from backend.app.security import issue_key
 from backend.app.seed import seed_areas
+
+
+@pytest.fixture(autouse=True)
+def quick_passwords(request, monkeypatch):
+    """The real cost is far too slow for every test. test_password_hashing keeps it."""
+    if request.node.name != "test_password_hashing":
+        monkeypatch.setattr(passwords, "N", 2)
 
 
 @pytest.fixture

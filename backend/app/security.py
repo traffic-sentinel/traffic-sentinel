@@ -30,14 +30,20 @@ def hash_key(key: str) -> str:
     return hashlib.sha256(key.encode()).hexdigest()
 
 
+def new_code() -> str:
+    """A one-time code: 100 random bits, in groups that can be read over the phone."""
+    raw = "".join(secrets.choice("ABCDEFGHJKLMNPQRSTUVWXYZ23456789") for _ in range(20))
+    return "-".join(raw[i:i + 5] for i in range(0, 20, 5))
+
+
 def issue_key(db: Session, *, authority_id: str | None, label: str, role: str,
-              expires_at: datetime | None = None) -> tuple[ApiKey, str]:
+              expires_at: datetime | None = None, user_id: str | None = None) -> tuple[ApiKey, str]:
     """Create a key. The plain value is returned once and never stored."""
     if role not in RANK or (role == "platform") != (authority_id is None):
         raise ValueError("platform keys have no authority; every other key needs one")
     plain = "ts_" + secrets.token_urlsafe(32)
     row = ApiKey(authority_id=authority_id, label=label, role=role,
-                 key_hash=hash_key(plain), expires_at=expires_at)
+                 key_hash=hash_key(plain), expires_at=expires_at, user_id=user_id)
     db.add(row)
     db.flush()
     return row, plain
@@ -66,7 +72,7 @@ class Access:
 
     @property
     def actor(self) -> str:
-        return f"{self.key.role}:{self.key.id[:8]}"
+        return f"user:{self.key.user_id[:12]}" if self.key.user_id else f"{self.key.role}:{self.key.id[:8]}"
 
 
 def access(minimum: str):
@@ -133,6 +139,10 @@ class RateLimiter:
                 return False
             hits.append(now)
             return True
+
+    def forget(self, bucket: str, who: str) -> None:
+        with self._lock:
+            self._hits.pop((bucket, who), None)
 
     def reset(self) -> None:
         with self._lock:

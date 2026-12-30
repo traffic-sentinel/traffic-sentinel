@@ -15,7 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from . import __version__
 from .config import ROOT, get_settings
 from .database import session_factory
-from .routers import council, platform, public, ussd
+from .routers import council, login, platform, public, ussd
 from .security import SECURITY_HEADERS
 from .seed import seed_areas
 from .sync.runner import BackgroundSync
@@ -68,7 +68,7 @@ def create_app() -> FastAPI:
             response.headers["Cache-Control"] = "no-store"
         return response
 
-    for router in (public.router, council.router, platform.router, ussd.router):
+    for router in (public.router, login.router, council.router, platform.router, ussd.router):
         app.include_router(router, prefix="/api/v1")
     app.mount("/", StaticFiles(directory=ROOT / "frontend", html=True), name="site")
     return app

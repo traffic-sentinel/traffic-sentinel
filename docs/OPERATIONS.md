@@ -27,8 +27,14 @@ curl -X POST $API/platform/authorities/kampala/keys -H "Authorization: Bearer $K
 ```
 
 Enrolling opens public hazard reports, so do it only when someone at the council
-will answer them. The council's admin issues further keys in the console:
-`viewer` reads, `editor` adds data, `admin` exports, deletes and manages keys.
+will answer them. With that first key, the council's admin signs in to the console,
+adds a login for themselves under Admin → People, uses its one-time code, and then
+revokes the first key. They add everyone else the same way: `viewer` reads, `editor`
+adds data, `admin` exports, deletes and manages access.
+
+Usernames are staff numbers or initials, never names or email addresses. Keys are
+for machines such as the camera counter. If every admin is locked out, issue a new
+admin key with the last command above.
 
 ## Load crashes
 
@@ -45,8 +51,8 @@ file. The console then lists the problems and offers to save the good rows only 
 ## Record crashes in the field
 
 `record.html` works without a connection once it has been opened online on that
-device. Crashes wait on the device until an officer with an `editor` key sends
-them. The key is not stored. A crash sent twice is saved once.
+device. Crashes wait on the device until an officer with an `editor` login sends
+them. The password is not stored. A crash sent twice is saved once.
 
 ## Live portal without a server
 

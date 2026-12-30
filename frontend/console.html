@@ -5,7 +5,14 @@
 <link rel="icon" href="icon.svg"><link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="style.css"></head><body>
 <header class="sign band" style="padding-block:18px"><div class="in top" style="margin:auto"><a class="brand" href="./">Traffic Sentinel</a><nav id="tabs" hidden></nav><nav><span id="who"></span><button id="out" hidden>Sign out</button></nav></div></header>
 <main class="band"><div class="in">
-<section id="login"><h1>Council console</h1><p>Sign in with the key your council's administrator gave you. It stays in this browser tab only.</p>
-<form id="signin"><label>Council <input id="slug" required placeholder="kampala" autocomplete="organization"></label><label>API key <input id="key" type="password" required autocomplete="off"></label><button class="go">Sign in</button></form></section>
+<section id="login"><h1>Council console</h1>
+<form id="signin"><label>Council <input id="slug" required placeholder="kampala" autocomplete="organization"></label>
+<div data-way="person code"><label>Username <input id="user" autocomplete="username" autocapitalize="none" spellcheck="false"></label></div>
+<div data-way="code"><label>One-time code from your admin <input id="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false"></label></div>
+<div data-way="person code"><label><span id="passlabel">Password</span> <input id="pass" type="password"></label></div>
+<div data-way="key"><label>API key <input id="key" type="password" autocomplete="off"></label></div>
+<button class="go">Sign in</button></form>
+<div class="row" id="ways" style="margin-top:1rem"><button type="button" data-to="person">I have a password</button><button type="button" data-to="code">First time, or I have a new code</button><button type="button" data-to="key">Use an API key</button></div>
+<p><small>You are signed out when you close this tab, or after 12 hours.</small></p></section>
 <p id="msg" role="alert"></p><section id="view" hidden></section></div></main>
 <script src="vendor/leaflet/leaflet.js"></script><script type="module" src="console.js"></script></body></html>

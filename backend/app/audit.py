@@ -10,7 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .database import utcnow
-from .models import ApiKey, AuditEvent, Authority
+from .models import ApiKey, AuditEvent, Authority, User
 
 GENESIS = "0" * 64
 FINGERPRINT = 20  # characters printed on reports: 80 bits, too many to forge
@@ -65,6 +65,7 @@ def matches(db: Session, authority_id: str, seq: int, fingerprint: str) -> bool:
 
 
 def key_labels(db: Session, authority_id: str) -> dict[str, str]:
-    """Actor as stored in the trail -> the label the council gave that key."""
-    return {f"{k.role}:{k.id[:8]}": k.label
-            for k in db.scalars(select(ApiKey).where(ApiKey.authority_id == authority_id))}
+    """Actor as stored in the trail -> the person's username, or the label of a machine's key."""
+    keys = db.scalars(select(ApiKey).where(ApiKey.authority_id == authority_id, ApiKey.user_id.is_(None)))
+    people = db.scalars(select(User).where(User.authority_id == authority_id))
+    return {f"{k.role}:{k.id[:8]}": k.label for k in keys} | {u.actor: u.username for u in people}

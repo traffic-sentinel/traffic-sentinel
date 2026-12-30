@@ -36,10 +36,32 @@ class Authority(Base):
     publish_screening: Mapped[bool] = mapped_column(default=False)
 
 
+class User(Base):
+    """A person's login. The username is a staff number or initials, never a name."""
+
+    __tablename__ = "users"
+    __table_args__ = (UniqueConstraint("authority_id", "username"),)
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    authority_id: Mapped[str] = mapped_column(ForeignKey("authorities.id"))
+    username: Mapped[str] = mapped_column(String(30))
+    role: Mapped[str] = mapped_column(String(10))  # viewer | editor | admin
+    password_hash: Mapped[str | None] = mapped_column(String(100))  # None until they choose one
+    code_hash: Mapped[str | None] = mapped_column(String(64))
+    code_expires_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    disabled_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+
+    @property
+    def actor(self) -> str:
+        return f"user:{self.id[:12]}"
+
+
 class ApiKey(Base):
     __tablename__ = "api_keys"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
     authority_id: Mapped[str | None] = mapped_column(ForeignKey("authorities.id"), index=True)
+    # Set when the key is a person's login; empty for a machine or the operator.
+    user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id"), index=True)
     label: Mapped[str] = mapped_column(String(80))
     role: Mapped[str] = mapped_column(String(10))  # viewer | editor | admin | platform
     key_hash: Mapped[str] = mapped_column(String(64), unique=True)

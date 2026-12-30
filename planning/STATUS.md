@@ -1,6 +1,6 @@
 # Status
 
-Last updated 24 December 2026. ✅ done · ⏳ next · ✋ needs a person
+Last updated 30 December 2026. ✅ done · ⏳ next · ✋ needs a person
 
 ## Done
 
@@ -19,6 +19,9 @@ Last updated 24 December 2026. ✅ done · ⏳ next · ✋ needs a person
 - ✅ Fingerprint on every report, so a rewritten audit trail can be detected
 - ✅ Weather source that allows commercial use, as a setting
 - ✅ Government pack, privacy and security documents
+- ✅ Merged to `main`. The public portal is live and publishes itself:
+  <https://traffic-sentinel.github.io/traffic-sentinel/>
+- ✅ Personal logins, so the audit trail names the person and not a shared key
 
 ## Needs a person
 
@@ -28,14 +31,12 @@ Last updated 24 December 2026. ✅ done · ⏳ next · ✋ needs a person
    is gone from the current files but remains in the public history. Removing it
    means rewriting history, which affects every clone. The team decides.
 3. ✋ **Survey licence.** Open the HDX page and record the licence.
-4. ✋ **Merge to `main`.** GitHub Pages and `PAGES_ENABLED` are already on, so the
-   live portal starts publishing every hour after that.
-5. ✋ **Hosting** for the full service, with the country decided first.
-6. ✋ Review of the French and Swahili text by native speakers.
-7. ✋ **Nairobi crash data for research.** Apply at
+4. ✋ **Hosting** for the full service, with the country decided first.
+5. ✋ Review of the French and Swahili text by native speakers.
+6. ✋ **Nairobi crash data for research.** Apply at
    <https://microdata.worldbank.org/catalog/6249>. Read the terms: research only, no
    passing on. It would test the ranking on an East African city.
-8. ✋ Company and ownership agreement: `docs/government/PROCUREMENT.md`.
+7. ✋ Company and ownership agreement: `docs/government/PROCUREMENT.md`.
 
 ## Leads
 
@@ -49,7 +50,7 @@ Last updated 24 December 2026. ✅ done · ⏳ next · ✋ needs a person
 1. ⏳ Traffic volume inside the ranking, once counts exist for most sites. Crashes per
    million vehicles are already shown beside it
 2. ⏳ Measure the camera counter against human counts
-3. ⏳ Personal logins (single sign-on) in place of shared keys
+3. ⏳ A second step at sign-in, and single sign-on for councils that have it
 4. ⏳ Amharic, Kinyarwanda, Luganda and Runyankole, with native speakers
 
 ## Tried and rejected
