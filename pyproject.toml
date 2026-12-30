@@ -1,7 +1,7 @@
 [tool.ruff]
 line-length = 120
 target-version = "py312"
-extend-exclude = ["archive", "backend/migrations/versions"]
+extend-exclude = ["backend/migrations/versions"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S"]
@@ -15,4 +15,4 @@ testpaths = ["tests"]
 addopts = "-p no:cacheprovider"
 
 [tool.bandit]
-exclude_dirs = ["tests", "archive"]
+exclude_dirs = ["tests"]
