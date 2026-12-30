@@ -83,7 +83,6 @@ planning/    Status, roadmap, budget
 scripts/     Site build, database setup, keys
 tests/       Test suite
 e2e/         The console and crash form in a real browser
-archive/     The June 2026 prototype and an Ethiopian teaching dataset
 ```
 
 More: [screenshots](docs/SCREENSHOTS.md) · [architecture](docs/ARCHITECTURE.md) · [method](docs/METHODOLOGY.md) ·
@@ -105,8 +104,9 @@ map are places with open data, not customers. The method has been tested on
 3. Kweko Daniel, Makerere University (MUK)
 4. Egabo Aaron, Cavendish University (CUU)
 
-The first prototype was submitted to the Ministry of ICT Government Systems
-Prototype Showcase, June 2026.
+The first prototype, whose backend was first contributed by Ahereza Nobert, was
+submitted to the Ministry of ICT Government Systems Prototype Showcase in June 2026.
+It is kept in the project's history: [the June 2026 prototype](https://github.com/traffic-sentinel/traffic-sentinel/tree/b5fe30f3b1982f04a6e472abb7fc5496333e084f/archive/mvp_2026_06).
 
 ## Licence
 

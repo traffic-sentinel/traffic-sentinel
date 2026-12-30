@@ -1,1 +1,0 @@
-# Traffic Sentinel Backend Application
