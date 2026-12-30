@@ -133,7 +133,8 @@ async function enter() {
   await show("Sites");
 }
 $("tabs").onclick = (e) => { const b = e.target.closest("[data-tab]"); if (b) show(b.dataset.tab); };
-$("out").onclick = async () => { try { await api("/session", { method: "DELETE" }); } catch { /* it ends by itself */ } leave(); };
+// Clear the screen at once, even on a slow line. If the server is not told, the login ends by itself.
+$("out").onclick = () => { api("/session", { method: "DELETE" }).catch(() => {}); leave(); };
 
 // Three ways in: a password, a one-time code to choose one, or a machine's key.
 let way = "person";
