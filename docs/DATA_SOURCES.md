@@ -44,7 +44,7 @@ totals. Results: [VALIDATION.md](VALIDATION.md).
 - `RTA Dataset.csv` and `cleaned.csv` were described as Ugandan. They are from
   **Addis Ababa, Ethiopia**, 2017-2020
   ([Bedane, CC BY 4.0](https://data.mendeley.com/datasets/xytv86278f)). They have
-  no coordinates. Moved to `archive/addis_ababa_rta/`; nothing uses them.
+  no coordinates. Kept in the project's history: [Addis Ababa dataset](https://github.com/traffic-sentinel/traffic-sentinel/tree/b5fe30f3b1982f04a6e472abb7fc5496333e084f/archive/addis_ababa_rta).
 - The risk scores shown for named Kampala junctions were typed in by hand.
   Removed.
 

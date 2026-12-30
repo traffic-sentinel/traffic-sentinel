@@ -4,7 +4,7 @@ Last updated 24 December 2026. ✅ done · ⏳ next · ✋ needs a person
 
 ## Done
 
-- ✅ Prototype audited and archived; reasons in `archive/README.md`
+- ✅ Prototype audited and replaced: [the files and the reasons](https://github.com/traffic-sentinel/traffic-sentinel/tree/b5fe30f3b1982f04a6e472abb7fc5496333e084f/archive)
 - ✅ Statistics tested against the Highway Safety Manual's worked example
 - ✅ Method tested on 118,786 real injury crashes from New York, limits included
   (`docs/VALIDATION.md`)
