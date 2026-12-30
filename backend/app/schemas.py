@@ -118,3 +118,32 @@ class KeyIn(Body):
     label: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=80)]
     role: Literal["viewer", "editor", "admin"]
     expires_at: datetime | None = None
+
+
+# ── Personal logins ─────────────────────────────────────────────────────────
+
+# No "@" or spaces: an email address or a full name is personal data.
+Username = Annotated[str, StringConstraints(strip_whitespace=True, to_lower=True, pattern=r"^[A-Za-z0-9._-]{2,30}$")]
+Role = Literal["viewer", "editor", "admin"]
+
+
+class LoginIn(Body):
+    username: Username
+    password: Annotated[str, StringConstraints(min_length=1, max_length=200)]
+
+
+class ActivateIn(Body):
+    username: Username
+    code: Annotated[str, StringConstraints(strip_whitespace=True, to_upper=True, max_length=40)]
+    # Length matters more than symbols, so that is all we ask for.
+    password: Annotated[str, StringConstraints(min_length=12, max_length=200)]
+
+
+class UserIn(Body):
+    username: Username
+    role: Role
+
+
+class UserUpdate(Body):
+    role: Role | None = None
+    active: bool | None = None

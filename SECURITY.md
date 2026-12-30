@@ -10,6 +10,7 @@ issue. No council data is needed to show a flaw.
 | Threat | Protection |
 |---|---|
 | One council reading another's data | Every query is scoped to the key's authority; wrong authority gives 404. Tested on every route |
+| Stolen or guessed passwords | scrypt, at least 12 characters, chosen by the person with a one-time code; 10 tries per account in 15 minutes; logins end after 12 hours, on sign-out and on any change of access |
 | Stolen or guessed keys | 256-bit random keys, stored as SHA-256, with expiry and revocation; repeated failures are limited |
 | Too much power | Roles: viewer, editor, admin, platform |
 | Quiet changes to records | Hash-chained audit trail. Editing or removing an entry breaks the chain |
@@ -28,9 +29,10 @@ issue. No council data is needed to show a flaw.
   trail. Keep a report outside the system each month, and check it under Admin.
 - The USSD secret is in a URL. Keep access logs private, and restrict the route to
   the provider's addresses at the proxy.
-- Keys are shared secrets, not personal logins. Issue one per person: the audit trail
-  shows the key's label beside each change. Single
-  sign-on is on the roadmap.
+- Logins have no second step such as a phone code, and no single sign-on. Both are
+  on the roadmap.
+- Someone who keeps guessing can keep one account locked. The person's open login
+  still works, and an admin's machine key can be used meanwhile.
 - No independent security test has been done.
 
 ## If a key leaks

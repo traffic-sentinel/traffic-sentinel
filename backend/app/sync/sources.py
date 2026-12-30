@@ -228,8 +228,10 @@ def sync_roads(db: Session, client: httpx.Client, slug: str) -> Result:
 
 # ── News ────────────────────────────────────────────────────────────────────
 
-NEWS_WORDS = ('("road crash" OR "road accident" OR "traffic accident" OR "road safety" '
-              'OR "accident de la route")')
+# Wide on purpose: Tanzania, Rwanda, Ethiopia and DR Congo have only a few road
+# stories a month in this index, and narrower words found none of them.
+NEWS_WORDS = ('("road crash" OR "road accident" OR "road accidents" OR "traffic accident" OR "bus accident" '
+              'OR "car accident" OR "traffic police" OR "road safety" OR "accident de la route")')
 NEWS_KEEP = timedelta(days=30)
 
 

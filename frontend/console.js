@@ -7,7 +7,7 @@ let slug = sessionStorage.getItem("slug"), key = sessionStorage.getItem("key"), 
 
 async function api(path, options = {}) {
   const r = await fetch(`api/v1/authorities/${encodeURIComponent(slug)}${path}`, { ...options,
-    headers: { Authorization: `Bearer ${key}`, ...(options.json ? { "Content-Type": "application/json" } : {}) }, body: options.json ? JSON.stringify(options.json) : options.body });
+    headers: { ...(key ? { Authorization: `Bearer ${key}` } : {}), ...(options.json ? { "Content-Type": "application/json" } : {}) }, body: options.json ? JSON.stringify(options.json) : options.body });
   if (r.ok) return r.status === 204 ? null : (r.headers.get("content-type") || "").includes("json") ? r.json() : r.text();
   const detail = (await r.json().catch(() => ({}))).detail, error = new Error(
     typeof detail === "string" ? detail : detail?.message || (Array.isArray(detail) ? detail.map((d) => `${d.loc?.at(-1)}: ${d.msg}`).join("; ") : `Error ${r.status}`));
@@ -90,17 +90,30 @@ const VIEWS = {
     if ($("work")) $("work").onsubmit = guard(async (e) => { e.preventDefault(); await api("/interventions", { method: "POST", json: Object.fromEntries(new FormData(e.target)) }); show("Works"); });
   },
   async Admin(v) {
-    const [keys, log] = await Promise.all([api("/keys"), api("/audit?size=50")]);
+    const [keys, people, log] = await Promise.all([api("/keys"), api("/users"), api("/audit?size=50")]);
     v.innerHTML = `<h1>Administration</h1><h2>Public portal</h2><p>${me.publish_screening ? "Your priority sites are public." : "Your priority sites are private."}</p><button id="pub">${me.publish_screening ? "Make private" : "Publish priority sites"}</button>
-    <h2 style="margin-top:2rem">Keys</h2>${table(["Label", "Role", "Created", "State", ""], keys.map((k) => [esc(k.label), esc(k.role), when(k.created_at), k.revoked_at ? "Revoked" : "Active", k.revoked_at ? "" : `<button data-k="${k.id}">Revoke</button>`]), "")}
-    <form id="newkey" style="margin-top:1rem"><label>Who is it for? <input name="label" required minlength="2" placeholder="Roads department"></label><label>Role <select name="role"><option>viewer</option><option>editor</option><option>admin</option></select></label><button class="go">Create key</button></form><div id="made" role="status"></div>
+    <h2 style="margin-top:2rem">People</h2><p>Each person has their own login, so the audit trail shows who did what.</p>${table(["Username", "Role", "State", ""], people.map((u) => [esc(u.username), u.state === "stopped" ? esc(u.role) : `<select data-role="${u.id}" aria-label="Role of ${esc(u.username)}">${["viewer", "editor", "admin"].map((r) => `<option${r === u.role ? " selected" : ""}>${r}</option>`).join("")}</select>`,
+      { active: "Active", waiting: "Waiting for them to use the code", stopped: "No access" }[u.state], u.state === "stopped" ? `<button data-allow="${u.id}">Give access again</button>` : `<div class="row"><button data-reset="${u.id}">New code</button><button data-stop="${u.id}">Stop access</button></div>`]), "Nobody yet.")}
+    <form id="newuser" style="margin-top:1rem"><label>Username <input name="username" required pattern="[A-Za-z0-9._\\-]{2,30}" placeholder="kc-041" autocapitalize="none"></label><p><small>A staff number or initials. Not a full name or an email address.</small></p><label>Role <select name="role"><option>viewer</option><option>editor</option><option>admin</option></select></label><button class="go">Add person</button></form><div id="coded" role="status"></div>
+    <h2 style="margin-top:2rem">Keys for machines</h2><p>For cameras and other systems. People should use their own login.</p>${table(["Label", "Role", "Created", "State", ""], keys.map((k) => [esc(k.label), esc(k.role), when(k.created_at), k.revoked_at ? "Revoked" : "Active", k.revoked_at ? "" : `<button data-k="${k.id}">Revoke</button>`]), "")}
+    <form id="newkey" style="margin-top:1rem"><label>What is it for? <input name="label" required minlength="2" placeholder="Camera at Wandegeya"></label><label>Role <select name="role"><option>viewer</option><option>editor</option><option>admin</option></select></label><button class="go">Create key</button></form><div id="made" role="status"></div>
     <h2 style="margin-top:2rem">Audit trail</h2><p class="state ${log.chain.intact ? "LIVE" : "STALE"}">${log.chain.intact ? `Intact: ${log.chain.events} events verified` : `Altered at event ${log.chain.broken_at}`}</p>
     ${table(["#No.", "When", "Who", "What"], log.events.map((e) => [e.seq, when(e.at), `<span title="${esc(e.actor)}">${esc(e.who)}</span>`, words(e.action.replace(".", " "))]), "Nothing recorded yet.")}
     <h2 style="margin-top:2rem">Check an old report</h2><p>Type the audit record number and fingerprint printed at the end of the report.</p>
     <form id="mark"><div class="row"><label>Record number <input name="number" type="number" min="1" required></label><label>Fingerprint <input name="fingerprint" required minlength="20" autocomplete="off"></label></div><button class="go">Check</button></form><div id="marked" role="status"></div>`;
     $("mark").onsubmit = guard(async (e) => { e.preventDefault(); $("marked").innerHTML = ""; const r = await api(`/audit/check?${new URLSearchParams(new FormData(e.target))}`); $("marked").innerHTML = `<p class="state ${r.matches ? "LIVE" : "STALE"}" style="white-space:normal;margin-top:1rem">${r.matches ? "Match. The audit trail up to that point has not been altered." : "No match. Check the typing first. If it is right, the trail was changed after the report was printed."}</p>`; });
     $("pub").onclick = guard(async () => { me = { ...me, ...(await api("/portal", { method: "PATCH", json: { publish_screening: !me.publish_screening } })) }; show("Admin"); });
-    v.onclick = guard(async (e) => { const b = e.target.closest("[data-k]"); if (!b) return; if (b.dataset.sure) { await api(`/keys/${b.dataset.k}`, { method: "DELETE" }); show("Admin"); } else { b.dataset.sure = 1; b.textContent = "Press again to revoke"; } });
+    const code = (r) => { $("coded").innerHTML = `<div class="note"><b>Give this code to ${esc(r.username)}, in person or by phone. It is shown once and works for 7 days.</b><br><code>${esc(r.code)}</code></div>`; };
+    const sure = (b, text) => { if (b.dataset.sure) return true; b.dataset.sure = 1; b.textContent = text; return false; };
+    v.onclick = guard(async (e) => {
+      const b = e.target.closest("button"), d = b?.dataset; if (!b) return;
+      if (d.k && sure(b, "Press again to revoke")) { await api(`/keys/${d.k}`, { method: "DELETE" }); await show("Admin"); }
+      if (d.stop && sure(b, "Press again to stop")) { await api(`/users/${d.stop}`, { method: "PATCH", json: { active: false } }); await show("Admin"); }
+      if (d.reset && sure(b, "Press again: ends their login")) { const r = await api(`/users/${d.reset}/reset`, { method: "POST" }); await show("Admin"); code(r); }
+      if (d.allow) { await api(`/users/${d.allow}`, { method: "PATCH", json: { active: true } }); const r = await api(`/users/${d.allow}/reset`, { method: "POST" }); await show("Admin"); code(r); }
+    });
+    v.onchange = guard(async (e) => { const id = e.target.dataset.role; if (!id) return; try { await api(`/users/${id}`, { method: "PATCH", json: { role: e.target.value } }); await show("Admin"); say("Role changed. They need to sign in again."); } catch (x) { await show("Admin"); throw x; } });
+    $("newuser").onsubmit = guard(async (e) => { e.preventDefault(); const r = await api("/users", { method: "POST", json: Object.fromEntries(new FormData(e.target)) }); await show("Admin"); code(r); });
     $("newkey").onsubmit = guard(async (e) => { e.preventDefault(); const k = await api("/keys", { method: "POST", json: Object.fromEntries(new FormData(e.target)) }); $("made").innerHTML = `<div class="note"><b>Copy this key now. It is shown once.</b><br><code style="overflow-wrap:anywhere">${esc(k.key)}</code></div>`; });
   },
 };
@@ -112,13 +125,39 @@ async function show(name) {
   const fresh = document.createElement("section"); fresh.id = "view"; $("view").replaceWith(fresh);
   try { await VIEWS[name](fresh); } catch (e) { say(e.message); if (e.status === 401) leave(); }
 }
-function leave() { sessionStorage.clear(); key = null; $("login").hidden = false; $("view").hidden = $("tabs").hidden = $("out").hidden = true; $("who").textContent = ""; }
+function leave() { sessionStorage.clear(); key = null; $("user").value = ""; $("view").replaceChildren(); me = null; $("login").hidden = false; $("view").hidden = $("tabs").hidden = $("out").hidden = true; $("who").textContent = ""; }
 async function enter() {
   me = await api(""); sessionStorage.setItem("slug", slug); sessionStorage.setItem("key", key);
-  $("login").hidden = true; $("tabs").hidden = $("out").hidden = false; $("who").textContent = `${me.name} (${me.role})`; $("key").value = "";
+  $("login").hidden = true; $("tabs").hidden = $("out").hidden = false; $("who").textContent = `${me.name} (${me.role})`; for (const id of ["key", "pass", "code"]) $(id).value = "";
+  choose("person");
   await show("Sites");
 }
 $("tabs").onclick = (e) => { const b = e.target.closest("[data-tab]"); if (b) show(b.dataset.tab); };
-$("out").onclick = leave;
-$("signin").onsubmit = guard(async (e) => { e.preventDefault(); slug = $("slug").value.trim().toLowerCase(); key = $("key").value.trim(); await enter(); });
+// Clear the screen at once, even on a slow line. If the server is not told, the login ends by itself.
+$("out").onclick = () => { api("/session", { method: "DELETE" }).catch(() => {}); leave(); };
+
+// Three ways in: a password, a one-time code to choose one, or a machine's key.
+let way = "person";
+function choose(to) {
+  way = to; say();
+  document.querySelectorAll("#signin [data-way]").forEach((d) => {
+    const on = d.dataset.way.split(" ").includes(way);
+    d.hidden = !on; d.querySelector("input").required = on;
+  });
+  document.querySelectorAll("#ways button").forEach((b) => { b.hidden = b.dataset.to === way; });
+  $("passlabel").textContent = way === "code" ? "Choose a password, at least 12 characters" : "Password";
+  $("pass").autocomplete = way === "code" ? "new-password" : "current-password";
+  if (way === "code") $("pass").minLength = 12; else $("pass").removeAttribute("minlength");
+}
+$("ways").onclick = (e) => { const b = e.target.closest("[data-to]"); if (b) choose(b.dataset.to); };
+$("signin").onsubmit = guard(async (e) => {
+  e.preventDefault(); slug = $("slug").value.trim().toLowerCase(); key = null;
+  if (way === "key") key = $("key").value.trim();
+  else {
+    const json = { username: $("user").value, password: $("pass").value };
+    key = (await api(way === "code" ? "/login/activate" : "/login", { method: "POST", json: way === "code" ? { ...json, code: $("code").value } : json })).key;
+  }
+  await enter();
+});
+choose(way);
 if (slug && key) enter().catch((e) => { leave(); say(e.message); });

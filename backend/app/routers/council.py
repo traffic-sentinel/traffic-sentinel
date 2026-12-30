@@ -309,7 +309,8 @@ def update_portal(a: Admin, body: PortalUpdate) -> dict:
 @router.get("/keys")
 def list_keys(a: Admin) -> list[dict]:
     return [row_dict(k, "id", "label", "role", "created_at", "expires_at", "revoked_at")
-            for k in a.db.scalars(select(ApiKey).where(ApiKey.authority_id == a.authority.id))]
+            for k in a.db.scalars(select(ApiKey).where(ApiKey.authority_id == a.authority.id,
+                                                       ApiKey.user_id.is_(None)))]
 
 
 @router.post("/keys", status_code=201)
@@ -325,7 +326,7 @@ def add_key(a: Admin, body: KeyIn) -> dict:
 @router.delete("/keys/{key_id}", status_code=204)
 def revoke_key(a: Admin, key_id: str) -> None:
     row = a.db.get(ApiKey, key_id)
-    if row is None or row.authority_id != a.authority.id:
+    if row is None or row.authority_id != a.authority.id or row.user_id:
         raise HTTPException(404, "No such key.")
     row.revoked_at = row.revoked_at or utcnow()
     audit.record(a.db, a.authority.id, a.actor, "key.revoked", id=row.id)

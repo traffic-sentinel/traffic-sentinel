@@ -82,6 +82,7 @@ docs/        Method, data, privacy, operations, and the government pack
 planning/    Status, roadmap, budget
 scripts/     Site build, database setup, keys
 tests/       Test suite
+e2e/         The console and crash form in a real browser
 ```
 
 More: [screenshots](docs/SCREENSHOTS.md) · [architecture](docs/ARCHITECTURE.md) · [method](docs/METHODOLOGY.md) ·
