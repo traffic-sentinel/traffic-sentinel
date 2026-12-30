@@ -66,6 +66,7 @@ def run(page, code: str) -> None:
     # Signing out leaves nothing behind for the next person at this computer.
     page.get_by_role("button", name="Sign out").click()
     expect(page.get_by_label("Username")).to_have_value("")
+    expect(page.locator("#view")).to_be_empty()
     page.get_by_label("Username").fill("kc-001")
     page.get_by_label("Password").fill("not the password")
     sign_in.click()
