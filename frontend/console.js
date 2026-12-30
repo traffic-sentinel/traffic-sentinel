@@ -125,7 +125,7 @@ async function show(name) {
   const fresh = document.createElement("section"); fresh.id = "view"; $("view").replaceWith(fresh);
   try { await VIEWS[name](fresh); } catch (e) { say(e.message); if (e.status === 401) leave(); }
 }
-function leave() { sessionStorage.clear(); key = null; $("login").hidden = false; $("view").hidden = $("tabs").hidden = $("out").hidden = true; $("who").textContent = ""; }
+function leave() { sessionStorage.clear(); key = null; $("user").value = ""; $("login").hidden = false; $("view").hidden = $("tabs").hidden = $("out").hidden = true; $("who").textContent = ""; }
 async function enter() {
   me = await api(""); sessionStorage.setItem("slug", slug); sessionStorage.setItem("key", key);
   $("login").hidden = true; $("tabs").hidden = $("out").hidden = false; $("who").textContent = `${me.name} (${me.role})`; for (const id of ["key", "pass", "code"]) $(id).value = "";
