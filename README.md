@@ -100,7 +100,7 @@ map are places with open data, not customers. The method has been tested on
 ## Team
 
 1. Ahereza Nobert, Mbarara University of Science & Technology (MUST)
-2. Keith Ndiema Kissa, Mbarara University of Science & Technology (MUST)
+2. Keith Ndiema, Mbarara University of Science & Technology (MUST)
 3. Kweko Daniel, Makerere University (MUK)
 4. Egabo Aaron, Cavendish University (CUU)
 
