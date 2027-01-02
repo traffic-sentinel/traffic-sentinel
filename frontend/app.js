@@ -67,15 +67,18 @@ function drawCountry(move = true) {
   $("lead").textContent = t("lead", { n: data.countries.reduce((n, x) => n + x.areas.length, 0) });
   $("countries").innerHTML = data.countries.map((x) =>
     `<button type="button" data-c="${esc(x.code)}" aria-pressed="${x.code === c.code}">${esc(x.name)}</button>`).join("");
-  $("cities").innerHTML = c.areas.map((a) =>
+  // Warnings first: that is what a traveller looks for.
+  const calm = (a) => !a.weather?.advisories.length || older(a.weather.observed_at, 180);
+  $("cities").innerHTML = c.areas.toSorted((a, b) => calm(a) - calm(b)).map((a) =>
     `<li><button type="button" data-a="${esc(a.slug)}"><b>${esc(a.name)}</b>${weatherText(a.weather)}</button></li>`).join("");
   cities.clearLayers(); roads.clearLayers(); survey.clearLayers();
   if (c.code === "UG") for (const p of data.survey_hotspots.places)
     dot(p.lat, p.lon, "#c8102e", 5).bindPopup(`<b>${esc(p.highway)}</b><br>${esc(p.district)}, 2020: ${esc(p.crash_frequency)}`).addTo(survey);
   for (const a of c.areas) dot(a.lat, a.lon, "#0b57a4", 10).bindPopup(() => cityPopup(a)).addTo(cities);
+  map.invalidateSize();
   if (move) map.fitBounds(L.latLngBounds(c.areas.map((a) => [a.lat, a.lon])).pad(0.25), { maxZoom: 11 });
   $("uganda").hidden = c.code !== "UG";
-  $("news").innerHTML = c.news.length ? c.news.slice(0, 7).map((n) =>
+  $("news").innerHTML = c.news.length ? c.news.slice(0, 5).map((n) =>
     `<li><a href="${esc(/^https?:/.test(n.url) ? n.url : "#")}" rel="noopener nofollow" target="_blank">${esc(n.title)}</a><br><small>${esc(n.domain)}, ${ago(n.seen_at)}</small></li>`).join("")
     : `<li>${t("noNews")}</li>`;
   const open = live && c.areas.some((a) => a.enrolled);
@@ -138,13 +141,20 @@ function drawRate(rows) {
 function drawRest() {
   const kcca = data.published_hotspots[0], most = kcca.places[0].deaths, s = data.survey_hotspots;
   const link = (x) => `${t("source")}: <a href="${esc(x.link)}" rel="noopener">${esc(x.source)}</a>`;
-  $("spots").innerHTML = kcca.places.slice(0, 10).map((p) => `<li><span>${esc(p.name)}</span><i style="width:${(100 * p.deaths) / most}%"></i><b>${p.deaths}</b></li>`).join("");
+  $("spots").innerHTML = kcca.places.slice(0, 10).map((p) => `<li data-r="${1 + kcca.places.filter((x) => x.deaths > p.deaths).length}"><span>${esc(p.name)}</span><i style="width:${(100 * p.deaths) / most}%"></i><b>${p.deaths}</b></li>`).join("");
   $("spotsrc").innerHTML = link(kcca); $("survsrc").innerHTML = link(s);
-  $("survey").textContent = t("survNote", { n: s.places.length,
-    w: s.places.filter((p) => ["weekly", "daily"].includes(p.crash_frequency)).length, h: s.places.filter((p) => p.minutes_to_help >= 60).length });
+  const n = s.places.length, part = (count, key) =>
+    `<div class="fig"><b>${count}</b><span>${t(key, { n })}</span><i><i style="width:${(100 * count) / n}%"></i></i></div>`;
+  $("survwhen").textContent = t("survWhen", { n });
+  $("survey").innerHTML = part(s.places.filter((p) => ["weekly", "daily"].includes(p.crash_frequency)).length, "survOften")
+    + part(s.places.filter((p) => p.minutes_to_help >= 60).length, "survHelp");
   const every = (m) => (m < 120 ? t("mins", { n: m }) : t("hours", { n: m / 60 }));
-  $("fresh").innerHTML = `<thead><tr>${["source", "state", "synced", "covers", "every", "licence"].map((k) => `<th>${t(k)}</th>`).join("")}</tr></thead><tbody>${
-    data.freshness.map((f) => `<tr><td><a href="${esc(f.link)}" rel="noopener">${esc(f.title)}</a><br><small>${esc(f.note)}</small></td><td class="state ${esc(state(f))}">${t(state(f))}${f.status === "PARTIAL" ? ` (${esc(f.covered)})` : ""}</td><td>${ago(f.last_synced)}</td><td>${ago(f.newest_observation)}</td><td>${every(f.refresh_minutes)}</td><td>${esc(f.licence)}</td></tr>`).join("")}</tbody>`;
+  const heads = ["source", "state", "synced", "covers", "every", "licence"];
+  $("fresh").innerHTML = `<thead><tr>${heads.map((k) => `<th>${t(k)}</th>`).join("")}</tr></thead><tbody>${data.freshness.map((f) => `<tr>${[
+    `<a href="${esc(f.link)}" rel="noopener">${esc(f.title)}</a><br><small>${esc(f.note)}</small>`,
+    `<span class="state ${esc(state(f))}">${t(state(f))}${f.status === "PARTIAL" ? ` (${esc(f.covered)})` : ""}</span>`,
+    ago(f.last_synced), ago(f.newest_observation), every(f.refresh_minutes), esc(f.licence)]
+    .map((cell, i) => `<td data-l="${esc(t(heads[i]))}">${cell}</td>`).join("")}</tr>`).join("")}</tbody>`;
 }
 
 // ── Loading ─────────────────────────────────────────────────────────────────

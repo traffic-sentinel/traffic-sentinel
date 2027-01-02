@@ -3,24 +3,25 @@
 <title>Traffic Sentinel</title>
 <meta name="description" content="Live road weather, crash hotspots and road safety figures for cities in Uganda, Kenya, Tanzania, Rwanda, Ethiopia and DR Congo.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
-<link rel="icon" href="icon.svg"><link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="style.css"></head><body>
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b57a4"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="style.css"></head><body>
 <header class="sign band"><div class="in">
-<div class="top"><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 31 29H1Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M16 7.5 26.5 26.500H5.500Z" fill="none" stroke="#c8102e" stroke-width="2.600" stroke-linejoin="round"/><path d="M16 13.500v6.500m0 2.500v.4" stroke="#10202f" stroke-width="2.600" stroke-linecap="round"/></svg>Traffic Sentinel</a>
+<div class="top"><a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34">Traffic Sentinel</a>
 <nav><a href="console.html" data-t="console"></a><select id="lang" aria-label="Language"></select></nav></div>
-<div class="split"><div><h1 data-t="title"></h1><p id="lead"></p><p id="mt"></p>
-<div class="chips" id="countries" role="group"></div><ul class="cities" id="cities"></ul></div>
-<div><div id="map" role="region" aria-label="Map"></div><div class="key" id="key"></div></div></div>
+<div class="split hero"><div><h1 data-t="title"></h1><p id="lead"></p><p id="mt"></p>
+<div class="chips" id="countries" role="group"></div></div>
+<div class="mapbox"><div id="map" role="region" aria-label="Map"></div><div class="key" id="key"></div></div>
+<ul class="cities" id="cities"></ul></div>
 <p id="problem" role="alert" hidden></p></div></header>
 <main>
+<section class="band tint" id="uganda"><div class="in two"><div><h2 data-t="spots"></h2><p class="soft" data-t="spotsNote"></p><ol class="bars" id="spots"></ol><small id="spotsrc"></small></div>
+<div><h2 data-t="survTitle"></h2><p class="soft" id="survwhen"></p><div id="survey"></div><small id="survsrc"></small></div></div></section>
 <section class="band"><div class="in two"><div><h2 data-t="rate"></h2><p id="rateline"></p><div class="wrap"><svg id="chart" role="img"></svg><div class="tip" id="tip" hidden></div></div><p class="soft" data-t="rateNote"></p>
 <details><summary data-t="asTable"></summary><div class="scroll"><table id="ratetable"></table></div></details></div>
 <div><h2 data-t="news"></h2><p class="soft" data-t="newsNote"></p><ul class="news" id="news"></ul></div></div></section>
-<section class="band tint" id="uganda"><div class="in two"><div><h2 data-t="spots"></h2><p class="soft" data-t="spotsNote"></p><ul class="bars" id="spots"></ul><small id="spotsrc"></small></div>
-<div><h2 data-t="survTitle"></h2><p id="survey"></p><small id="survsrc"></small></div></div></section>
-<section class="band" id="report"><div class="in two"><div><h2 data-t="report"></h2><p id="reportnote"></p>
+<section class="band tint" id="report"><div class="in two"><div><h2 data-t="report"></h2><p id="reportnote"></p>
 <form id="hazard" hidden><label><span data-t="danger"></span><select id="category"></select></label><div><b data-t="where"></b><p id="spot" data-t="pickMap"></p><button type="button" id="locate" data-t="useLoc"></button></div><button class="go" data-t="send"></button></form><p id="answer" role="status"></p></div>
 <div id="followbox" hidden><h2 data-t="follow"></h2><form id="follow"><label><input aria-label="TS-" id="ref" maxlength="11" autocomplete="off" placeholder="TS-ABCD2345"></label><button data-t="check"></button></form><p id="followed" role="status"></p></div></div></section>
-<section class="band tint"><div class="in"><h2 data-t="fresh"></h2><p data-t="freshNote"></p><div class="scroll"><table id="fresh"></table></div></div></section>
+<section class="band"><div class="in"><h2 data-t="fresh"></h2><p data-t="freshNote"></p><table id="fresh" class="stack"></table></div></section>
 </main>
 <footer class="sign band"><div class="in"><p data-t="foot"></p><p>Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://github.com/traffic-sentinel/traffic-sentinel">GitHub</a></p></div></footer>
 <script src="vendor/leaflet/leaflet.js"></script><script type="module" src="app.js"></script></body></html>
