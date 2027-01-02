@@ -24,6 +24,8 @@ Last updated 2 January 2027. ✅ done · ⏳ next · ✋ needs a person
 - ✅ Personal logins, so the audit trail names the person and not a shared key
 - ✅ Icon of its own, and the portal and crash form can be installed on a phone (checked in Chrome
   on a computer; not yet on a real phone)
+- ✅ Portal leads with the ranked danger spots; the console numbers sites on the map and in the
+  list, shows who crashes involve, and works on a phone screen
 
 ## Needs a person
 

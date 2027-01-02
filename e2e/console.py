@@ -34,7 +34,12 @@ def first_code() -> str:
     request = urllib.request.Request(  # noqa: S310
         f"{API}/users", json.dumps({"username": "kc-001", "role": "admin"}).encode(),
         {"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
-    return json.load(urllib.request.urlopen(request))["code"]  # noqa: S310
+    code = json.load(urllib.request.urlopen(request))["code"]  # noqa: S310
+    danger = urllib.request.Request(  # noqa: S310
+        f"{SITE}/api/v1/public/areas/kampala/hazards",
+        json.dumps({"category": "pothole", "lat": 0.315, "lon": 32.58}).encode(), {"Content-Type": "application/json"})
+    urllib.request.urlopen(danger)  # noqa: S310
+    return code
 
 
 def run(page, code: str) -> None:
@@ -62,6 +67,15 @@ def run(page, code: str) -> None:
     page.get_by_label("Role of kc-001").select_option("viewer")
     expect(message).to_contain_text("cannot change your own access")
     expect(page.get_by_label("Role of kc-001")).to_have_value("admin")
+
+    # A public report shows on its tab until someone deals with it.
+    reports = page.locator('[data-tab="Reports"]')
+    expect(reports).to_have_text("Reports1")
+    reports.click()
+    expect(page.get_by_role("heading", name="1 public report waiting")).to_be_visible()
+    page.get_by_role("button", name="Resolve").click()
+    expect(page.locator("#view")).to_contain_text("Everything has been dealt with")
+    expect(reports).to_have_text("Reports")
 
     # Signing out leaves nothing behind for the next person at this computer.
     page.get_by_role("button", name="Sign out").click()
