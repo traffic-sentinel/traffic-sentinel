@@ -1,6 +1,6 @@
 # Status
 
-Last updated 30 December 2026. ✅ done · ⏳ next · ✋ needs a person
+Last updated 2 January 2027. ✅ done · ⏳ next · ✋ needs a person
 
 ## Done
 
@@ -22,6 +22,8 @@ Last updated 30 December 2026. ✅ done · ⏳ next · ✋ needs a person
 - ✅ Merged to `main`. The public portal is live and publishes itself:
   <https://traffic-sentinel.github.io/traffic-sentinel/>
 - ✅ Personal logins, so the audit trail names the person and not a shared key
+- ✅ Icon of its own, and the portal and crash form can be installed on a phone (checked in Chrome
+  on a computer; not yet on a real phone)
 
 ## Needs a person
 

@@ -14,7 +14,6 @@ p{margin:0 0 .8rem;max-width:68ch}a{color:var(--mark)}small,.soft{color:var(--so
 .tint{background:var(--panel)}
 header.sign .top{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:clamp(18px,3vw,36px)}
 .brand{font-weight:800;font-size:1.2rem;text-decoration:none;display:flex;gap:.6rem;align-items:center}
-.brand svg{width:30px;height:30px}
 nav{display:flex;gap:.4rem 1.2rem;flex-wrap:wrap;align-items:center}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
